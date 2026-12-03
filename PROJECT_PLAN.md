@@ -21,7 +21,7 @@ direct message to teammates.
 
 | Segment | Claimed by | Current task | Status | Next handoff |
 | --- | --- | --- | --- | --- |
-| A | Repository owner `DNPatel620` (name pending) | Express and deployment foundation on `member-a/deployment` | In progress; Node.js and npm unavailable locally, Vercel project not connected yet | Give B and C server startup and route integration instructions after deployment checks |
+| A | Repository owner `DNPatel620` (name pending) | Express and deployment foundation on `member-a/deployment` | Foundation files prepared; runtime and deployed checks blocked by missing Node.js/npm and pending Vercel connection | Follow README to run and deploy; record checks in TESTING.md before moving to accounts |
 | B | Unclaimed | Choose database and define migrations plus connection interface | Planned | Share user/session schema and query interface with A; result queries with C |
 | C | Unclaimed | Screen flow and reaction game states | Planned | Share completed-test payload with B; confirm third-feature approval |
 
