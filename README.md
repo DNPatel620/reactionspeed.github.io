@@ -8,7 +8,7 @@ and personal statistics (third advanced feature pending instructor approval).
 
 - A: repository owner `DNPatel620` (name pending), accounts and deployment.
 - B: `ps-Gio1117`, database and leaderboards.
-- C: unclaimed, game interface and statistics.
+- C: claimed on `member-c/game` (name/handle pending), game interface and statistics.
 
 Read [PROJECT_PLAN.md](PROJECT_PLAN.md) for ownership, status, handoffs, and API
 contracts. Segment A's foundation was merged in PR #1 and deployed to Vercel.

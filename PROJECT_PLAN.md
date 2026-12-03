@@ -6,7 +6,8 @@ Three members each own an advanced feature and the interface and server work
 needed to demonstrate it. Working name: Brain Challenge.
 
 Segment A is claimed by the repository owner (`DNPatel620`); add the member's
-preferred name when supplied. Segment B is claimed by `ps-Gio1117`; C remains unclaimed. The supplied
+preferred name when supplied. Segment B is claimed by `ps-Gio1117`; C is claimed
+on `member-c/game`, with name and GitHub handle pending. The supplied
 assignment requires three advanced features for three members.
 User accounts and database are explicitly listed; ask the instructor to approve
 statistics and progress tracking as the third feature before building it for credit.
@@ -23,7 +24,7 @@ direct message to teammates.
 | --- | --- | --- | --- | --- |
 | A | Repository owner `DNPatel620` (name pending) | Foundation merged in PR #1; follow-up records on `member-a/deployment` | Verified local and production connection by user on Dec 3; syntax checks passed; remaining manual checks pending | B/C can proceed to preview route and practice-game stage; A needs B's database interface before account integration |
 | B | `ps-Gio1117` | Choose database and define migrations plus connection interface | Planned; claim recorded on `main`; database choice pending; foundation connection verified by A | Share user/session schema and query interface with A; result queries and completed-test contract with C |
-| C | Unclaimed | Screen flow and reaction game states | Planned | Share completed-test payload with B; confirm third-feature approval |
+| C | Claimed on `member-c/game`; name/handle pending | Design and practice game implemented on C's branch | Branch-reported logic checks passed; review, actual API and deployed checks pending | Confirm payload with B; provide reviewable PR; obtain statistics approval |
 
 ### Coordination rules
 
