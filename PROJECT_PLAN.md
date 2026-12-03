@@ -6,7 +6,7 @@ Three members each own an advanced feature and the interface and server work
 needed to demonstrate it. Working name: Brain Challenge.
 
 Segment A is claimed by the repository owner (`DNPatel620`); add the member's
-preferred name when supplied. Members B and C remain unclaimed. The supplied
+preferred name when supplied. Segment B is claimed by `ps-Gio1117`; C remains unclaimed. The supplied
 assignment requires three advanced features for three members.
 User accounts and database are explicitly listed; ask the instructor to approve
 statistics and progress tracking as the third feature before building it for credit.
@@ -22,7 +22,7 @@ direct message to teammates.
 | Segment | Claimed by | Current task | Status | Next handoff |
 | --- | --- | --- | --- | --- |
 | A | Repository owner `DNPatel620` (name pending) | Express and deployment foundation on `member-a/deployment` | Foundation files prepared; runtime and deployed checks blocked by missing Node.js/npm and pending Vercel connection | Follow README to run and deploy; record checks in TESTING.md before moving to accounts |
-| B | Unclaimed | Choose database and define migrations plus connection interface | Planned | Share user/session schema and query interface with A; result queries with C |
+| B | `ps-Gio1117` | Choose database and define migrations plus connection interface | Planned; claim recorded on `main`; database choice and deployed foundation pending | Share user/session schema and query interface with A; result queries and completed-test contract with C |
 | C | Unclaimed | Screen flow and reaction game states | Planned | Share completed-test payload with B; confirm third-feature approval |
 
 ### Coordination rules
@@ -39,6 +39,8 @@ direct message to teammates.
 - Record status as planned, in progress, blocked, ready for review, or verified.
   Include the relevant branch or PR and actual verification evidence. Never mark
   a feature complete solely because files were pushed.
+- Record shared progress and handoffs in [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md).
+  Keep this status table current; record deployed test evidence in `TESTING.md`.
 
 ## Users and main flow
 

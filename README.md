@@ -7,12 +7,15 @@ and personal statistics (third advanced feature pending instructor approval).
 ## Team and current work
 
 - A: repository owner `DNPatel620` (name pending), accounts and deployment.
-- B: unclaimed, database and leaderboards.
+- B: `ps-Gio1117`, database and leaderboards.
 - C: unclaimed, game interface and statistics.
 
 Read [PROJECT_PLAN.md](PROJECT_PLAN.md) for ownership, status, handoffs, and API
-contracts. Segment A's foundation is on `member-a/deployment`; it is not yet merged
-or deployed. The temporary setup page is not the reaction game.
+contracts. Segment A's foundation was merged from `member-a/deployment`; its
+deployment has not yet been verified. The temporary setup page is not the reaction game.
+
+Record team updates in [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md); deployed test
+results belong in [TESTING.md](TESTING.md).
 
 ## Run locally
 
