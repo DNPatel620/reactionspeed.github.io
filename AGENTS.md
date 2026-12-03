@@ -19,7 +19,7 @@ games by day of the week.
   the third advanced feature; do not assume approval or substitute extra games.
 - Follow `PROJECT_PLAN.md` for scope, interfaces, ownership, milestones, and
   acceptance criteria. Segment A is claimed by the repository owner (`DNPatel620`);
-  B and C remain unclaimed until teammates choose their roles.
+  C is claimed by the current collaborator (name pending); B remains unclaimed.
 - Before starting work, read the team status and handoffs section in
   `PROJECT_PLAN.md`. Update the claim, branch, status, blockers, and handoffs at
   the end of each task. Respect the file ownership listed there.
