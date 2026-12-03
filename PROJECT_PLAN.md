@@ -5,10 +5,40 @@ track improvement, and compare scores. Ship a complete reaction speed game first
 Three members each own an advanced feature and the interface and server work
 needed to demonstrate it. Working name: Brain Challenge.
 
-This is the proposed scope for the team. Member A, B, and C are placeholders for
-names. The supplied assignment requires three advanced features for three members.
+Segment A is claimed by the repository owner (`DNPatel620`); add the member's
+preferred name when supplied. Members B and C remain unclaimed. The supplied
+assignment requires three advanced features for three members.
 User accounts and database are explicitly listed; ask the instructor to approve
 statistics and progress tracking as the third feature before building it for credit.
+
+## Team status and handoffs
+
+Update this section when claiming work, starting a task, reaching a handoff, or
+encountering a blocker. Commit and push the update so teammates can read it on
+GitHub. Use pull requests for review and GitHub issue or PR comments for discussion;
+copy final interface decisions here. Notes are visible in GitHub but do not send a
+direct message to teammates.
+
+| Segment | Claimed by | Current task | Status | Next handoff |
+| --- | --- | --- | --- | --- |
+| A | Repository owner `DNPatel620` (name pending) | Express and deployment foundation on `member-a/deployment` | In progress; Node.js and npm unavailable locally, Vercel project not connected yet | Give B and C server startup and route integration instructions after deployment checks |
+| B | Unclaimed | Choose database and define migrations plus connection interface | Planned | Share user/session schema and query interface with A; result queries with C |
+| C | Unclaimed | Screen flow and reaction game states | Planned | Share completed-test payload with B; confirm third-feature approval |
+
+### Coordination rules
+
+- Claim a segment or task here before editing its files. Do not start another
+  member's segment without agreeing on a handoff.
+- A owns shared server and dependency changes. B owns database schema changes.
+  C owns shared layout changes. Request cross-owner changes in a PR or issue.
+- A needs B to provide the database choice, connection module, user fields,
+  session persistence interface, and migration instructions before account routes
+  can be integrated. Use the API and data sections below as the starting contract.
+- B and C may plan and agree interfaces while A prepares deployment. Follow the
+  deployed verification gates before implementing later stages.
+- Record status as planned, in progress, blocked, ready for review, or verified.
+  Include the relevant branch or PR and actual verification evidence. Never mark
+  a feature complete solely because files were pushed.
 
 ## Users and main flow
 
