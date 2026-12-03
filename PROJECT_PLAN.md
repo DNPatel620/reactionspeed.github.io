@@ -24,7 +24,7 @@ direct message to teammates.
 | --- | --- | --- | --- | --- |
 | A | Repository owner `DNPatel620` (name pending) | Express and deployment foundation on `member-a/deployment` | In progress; Node.js and npm unavailable locally, Vercel project not connected yet | Give B and C server startup and route integration instructions after deployment checks |
 | B | Unclaimed | Choose database and define migrations plus connection interface | Planned | Share user/session schema and query interface with A; result queries with C |
-| C | Current collaborator (name and GitHub handle pending) | Screen flow, game states and integration handoff on `member-c/game`; see `docs/SEGMENT_C.md` | Ready for review: design and payload proposal documented; implementation blocked on deployed foundation verification; statistics approval pending | A: provide deployed page/health evidence and confirm shared layout integration. B: review completed-test payload and result query shapes. Team: confirm instructor approval. |
+| C | Current collaborator (name and GitHub handle pending) | Practice game and shared layout on `member-c/game`; see `docs/SEGMENT_C.md` | Ready for review: implemented with deterministic logic checks passing; user authorized starting before deployment gate. Browser/deployed checks pending; statistics approval pending | A: integrate static files and provide deployed URL. B: implement preview endpoint and review payload. Team: confirm instructor approval. |
 
 ### Coordination rules
 

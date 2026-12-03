@@ -2,15 +2,43 @@
 
 Owner: current collaborator; preferred name and GitHub handle pending.
 Branch: `member-c/game`. Prepared December 3, 2026.
-Status: design ready for review; no game implementation or runtime verification yet.
+Status: practice game implemented and ready for review. Deterministic logic checks
+passed; browser and deployed checks remain pending. Statistics is not implemented.
+
+## Implementation update
+
+The user explicitly authorized building before the deployment gate on December 3.
+Implemented `public/index.html`, `public/css/styles.css` and `public/js/game.js`.
+The game exports `getCompletedTest()` and posts completed practice tests to the
+agreed preview endpoint. It never pretends to save a result. Missing routes and
+network failures leave the local result intact and offer verification retry.
+Only Play navigation is shown until other screens exist.
+
+Run deterministic checks with `node tests/game.test.cjs` (no dependencies).
+They passed using the available Node REPL runtime: five-trial scoring and payload,
+copy isolation, false starts, range rejection, hidden-tab cancellation, held keys,
+mixed input, server failure and stale response after restart. Node/npm remain
+unavailable on the shell PATH. These checks use a simulated DOM and timing clock;
+they do not prove actual browser input, rendering or deployed API behavior.
+
+A local static preview served the HTML, CSS and JavaScript with HTTP 200. Browser
+preview could not open because the browser access host was unavailable. Phone,
+laptop and deployed checks are pending in `docs/SEGMENT_C_TESTING.md`.
+
+Integration: apply this branch's static files to A's Express foundation; no new
+dependencies or server edits are required. Use A's README startup instructions
+after integration. Opening the HTML as a file will not resolve root-relative assets
+or the API. B must provide POST `/api/tests/preview`; a static preview cannot verify
+results. Keep A's README and TESTING.md and incorporate C's cases during review.
 
 ## Implementation gates
 
 A's `member-a/deployment` branch contains the Express foundation and a separate
 deployment check screen. Its README reports no deployed URL or verified checks.
-Before implementing the game, A must supply the deployed URL and actual static
-page and `/api/health` check results. B must confirm the preview contract before
-integration. Statistics implementation additionally needs instructor approval
+The user authorized proceeding with game implementation before A supplies the
+deployed URL and static page and `/api/health` evidence. Those checks remain
+required for release. B must confirm the preview contract before integration.
+Statistics implementation additionally needs instructor approval
 and B's authenticated result query interface. These dependencies are pending,
 not evidence of failed application tests.
 
@@ -146,5 +174,5 @@ history pagination and failed-save retry coverage from the main project plan.
 - B: claim the database segment, confirm integer timing rules and preview route,
   then review the proposed history/recent shapes and query module interface.
 - Team: confirm statistics approval and record the decision in PROJECT_PLAN.md.
-- C: after the first gate passes, implement index, game engine and shared CSS;
-  integrate preview, manually verify deployed behavior, and request B's review.
+- C: manually verify browser and deployed behavior after foundation integration;
+  request B's review. Implementation does not mean deployed verification is complete.
