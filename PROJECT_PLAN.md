@@ -21,11 +21,18 @@ direct message to teammates.
 
 | Segment | Claimed by | Current task | Status | Next handoff |
 | --- | --- | --- | --- | --- |
-| A | Repository owner `DNPatel620` (name pending) | Express and deployment foundation on `member-a/deployment` | Foundation files prepared; runtime and deployed checks blocked by missing Node.js/npm and pending Vercel connection | Follow README to run and deploy; record checks in TESTING.md before moving to accounts |
+| A | Repository owner `DNPatel620` (name pending) | Foundation merged in PR #1; follow-up records on `member-a/deployment` | Verified local and production connection by user on Dec 3; syntax checks passed; remaining manual checks pending | B/C can proceed to preview route and practice-game stage; A needs B's database interface before account integration |
 | B | Unclaimed | Choose database and define migrations plus connection interface | Planned | Share user/session schema and query interface with A; result queries with C |
 | C | Unclaimed | Screen flow and reaction game states | Planned | Share completed-test payload with B; confirm third-feature approval |
 
 ### Coordination rules
+
+Production URL: https://brain-challenge-dnpatel620.vercel.app/. Deployment and
+front-end-to-server connection are verified by the user. Node.js 22.23.5 and npm
+10.9.9 are now available. Database, accounts, and gameplay are not implemented.
+Next gate: B's preview route integrated with C's practice game, including invalid
+input behavior on the deployed site. A handles server wiring and deployment fixes
+while agreeing on the database/session interface with B.
 
 - Claim a segment or task here before editing its files. Do not start another
   member's segment without agreeing on a handoff.

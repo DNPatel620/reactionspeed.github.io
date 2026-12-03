@@ -11,15 +11,15 @@ and personal statistics (third advanced feature pending instructor approval).
 - C: unclaimed, game interface and statistics.
 
 Read [PROJECT_PLAN.md](PROJECT_PLAN.md) for ownership, status, handoffs, and API
-contracts. Segment A's foundation is on `member-a/deployment`; it is not yet merged
-or deployed. The temporary setup page is not the reaction game.
+contracts. Segment A's foundation was merged in PR #1 and deployed to Vercel.
+The temporary setup page is not the reaction game.
 
 ## Run locally
 
 Install Node.js 22 with npm first. From this directory:
 
 ```sh
-npm install
+npm ci
 npm run check
 npm start
 ```
@@ -28,19 +28,23 @@ Open `http://localhost:3000` and use the server connection button. Development
 mode is `npm run dev`. `GET /api/health` should return `{"status":"ok"}`.
 No environment variables or database are needed for this foundation. The server
 uses `PORT` if supplied, otherwise 3000. Authentication is not implemented yet.
-Node.js/npm are unavailable in the current authoring environment, so installation
-and runtime checks remain pending. Generate and commit `package-lock.json` after
-the first successful install; use `npm ci` once that lockfile exists.
+Node.js 22.23.5 and npm 10.9.9 are installed. The user verified the local connection
+button, and `npm run check` passed. Use `npm.cmd` in PowerShell if `npm` encounters
+script-policy restrictions. The lockfile records the installed dependencies.
 
 ## Deploy to Vercel
 
-Deployed URL: pending. A Vercel project has not been connected or verified.
+Deployed URL: https://brain-challenge-dnpatel620.vercel.app/
+
+On December 3, 2026, the user verified that the production page displays
+“Connected. The server is responding.” after clicking the connection button.
+Other manual checks remain pending in `TESTING.md`.
 
 1. Import `DNPatel620/reactionspeed.github.io` in Vercel using the free plan.
 2. Keep the repository root as the project root and select or confirm Express
    detection. Keep framework defaults; do not set a static-only output directory.
-3. Use `member-a/deployment` for a branch preview if available. Deployment must
-   succeed and manual checks must pass before merging the foundation to `main`.
+3. Use branch previews for subsequent work when available. The initial foundation
+   was merged to `main` before the first production deployment.
 4. Open `/deployment.html` and check the server connection; also open `/api/health`.
 5. Record the URL and actual results in `TESTING.md`, then review and merge.
 6. Confirm `main` is the production branch and that subsequent pushes redeploy.
