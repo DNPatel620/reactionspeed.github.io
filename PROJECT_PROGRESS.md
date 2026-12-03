@@ -7,19 +7,81 @@ team status table in [PROJECT_PLAN.md](PROJECT_PLAN.md) current as well; record
 actual deployed test steps and results in [TESTING.md](TESTING.md). Never put
 passwords, database URLs, or other secrets here.
 
+For each future task, record the project-plan work actually completed, its
+evidence, outstanding work, and handoffs here. Do not mark planned work complete.
+
 ## Current snapshot
 
 | Member | Owner | Work and next handoff | Status / blocker |
 | --- | --- | --- | --- |
-| A | `DNPatel620` | Express and deployment foundation; hand off a verified deployed health route | Foundation prepared; runtime checks and Vercel connection were recorded as pending |
-| B | `ps-Gio1117` | Choose a free SQL database; propose schema, migrations, and connection and query interfaces for A and C | Planned; database choice and deployed foundation pending |
+| A | `DNPatel620` | Express and deployment foundation; hand off deployment and database requirements | A's `member-a/deployment` branch reports local and production connection messages verified; other manual checks pending |
+| B | `ps-Gio1117` | Choose a free SQL database; propose schema, migrations, and connection and query interfaces for A and C | Planned; database choice and interface agreements pending |
 | C | Unclaimed | Define reaction-game screen flow and states; share completed-test payload with B | Planned; statistics requires instructor approval |
 
 The plan requires deployed verification of each stage before the next stage is
 implemented. Planning and interface agreements may proceed in parallel. Consult
 the plan for detailed ownership, API contracts, and acceptance criteria.
 
+## Member B dependencies and handoffs
+
+These are requests and proposed contracts for team agreement, not completed work.
+
+### From Member A
+
+- Confirm account and session data needs, including user ID and username fields,
+  session creation, lookup, expiry, rotation and revocation, and the interface
+  authentication middleware needs. Agree how duplicate usernames are reported.
+- Agree on the database provider, driver, connection lifecycle and session store,
+  including Vercel compatibility and a shared authentication-throttling approach.
+  B will propose the schema, parameterized query and transaction interface, and
+  migration instructions; A owns authentication and shared dependencies.
+- Mount B's agreed routers in `server.js`, arrange any shared dependency changes,
+  and help diagnose deployment issues. Provide the deployed URL and test evidence
+  for the foundation and subsequent route gates.
+- A's `origin/member-a/deployment` progress log contains a detailed request to B
+  covering database configuration, user and session queries, migrations and
+  throttling. Those decisions remain open until the team agrees on them.
+
+### From Member C
+
+- Agree on the completed-test object: `game`, `mode`, five `trialsMs` values and
+  `falseStarts`, with a `submissionId` UUID for signed-in saves. Confirm when C
+  generates and reuses the ID for retries, and how errors and save status appear.
+- Connect the practice game to B's preview route and display its response and
+  validation errors. Coordinate phone and laptop checks for the deployed game.
+- Agree on the result-history query and data needed by the progress screen,
+  including pagination and game/mode separation. Statistics work for credit
+  remains subject to instructor approval.
+- Coordinate the leaderboard's navigation and shared layout; C owns shared
+  styles, while B owns the leaderboard's separate screen styles.
+
+B will provide A the database and session proposal and C the agreed preview,
+save and history interfaces. Freeze contracts together before implementation.
+
 ## Updates
+
+### 2026-12-03 — Member B handoffs and repository update
+
+- Member and branch: B (`ps-Gio1117`), `main`. Fetched `origin`; local `main`
+  matched `origin/main` at `e409cad` before this documentation update. The fetch
+  also found newer work on `origin/member-a/deployment`; it was inspected, not
+  merged into `main` by this task.
+- Completed: recorded the specific information and coordination B needs from A
+  and C above, and the corresponding handoffs B owes them. Added an instruction
+  to record future completed plan work and evidence in this log.
+- Earlier completed plan work: claimed B in the plan and README, created this
+  shared log, and recorded the initial claim and next handoffs in commit `e409cad`.
+  Corrected the README to reflect that A's foundation had been merged.
+- Evidence from A's separate branch: A reports the local and production
+  connection messages were verified on December 3; its test log leaves direct
+  health-route and other manual checks pending. This task did not independently
+  run or verify those checks.
+- Blockers and next steps: C remains unclaimed; database choice, schema and API
+  agreements are pending. Review A's detailed request, propose the database and
+  session contract, and agree the completed-test contract with C. No database,
+  preview route, or leaderboard implementation was completed in these tasks.
+- Verification: documentation reviewed and Git synchronization checked; no
+  application or deployed tests were run for this update.
 
 ### 2026-12-03 — Member B claimed
 
