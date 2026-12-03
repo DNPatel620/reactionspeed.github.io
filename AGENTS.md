@@ -19,11 +19,16 @@ games by day of the week.
   the third advanced feature; do not assume approval or substitute extra games.
 - Follow `PROJECT_PLAN.md` for scope, interfaces, ownership, milestones, and
   acceptance criteria. Segment A is claimed by the repository owner (`DNPatel620`);
-  C is claimed by the current collaborator (name pending); B remains unclaimed.
+  B is claimed by `ps-Gio1117`; C is claimed by the current collaborator (name pending).
 - Before starting work, read the team status and handoffs section in
   `PROJECT_PLAN.md`. Update the claim, branch, status, blockers, and handoffs at
   the end of each task. Respect the file ownership listed there.
 - Group member names and the deployment URL are still to be added.
+- From now on, record every task completed from `PROJECT_PLAN.md` in
+  `PROJECT_PROGRESS.md` before committing. Include the member, date, branch or PR,
+  work and files changed, verification actually performed, blockers, and next
+  handoff. Preserve teammates' entries and distinguish implemented work from
+  deployed verification. Record claims there, including the user's Member C claim.
 
 ## Required implementation rules
 

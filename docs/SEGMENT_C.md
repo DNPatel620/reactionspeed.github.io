@@ -25,9 +25,9 @@ A local static preview served the HTML, CSS and JavaScript with HTTP 200. Browse
 preview could not open because the browser access host was unavailable. Phone,
 laptop and deployed checks are pending in `docs/SEGMENT_C_TESTING.md`.
 
-Integration: apply this branch's static files to A's Express foundation; no new
-dependencies or server edits are required. Use A's README startup instructions
-after integration. Opening the HTML as a file will not resolve root-relative assets
+Integration update: A's Express foundation from `origin/main` through `e409cad`
+is now merged into this branch; no new dependencies or server edits were required.
+Use the root README startup instructions. Opening the HTML as a file will not resolve root-relative assets
 or the API. B must provide POST `/api/tests/preview`; a static preview cannot verify
 results. Keep A's README and TESTING.md and incorporate C's cases during review.
 
@@ -171,7 +171,7 @@ history pagination and failed-save retry coverage from the main project plan.
 
 - A: provide deployed foundation evidence; confirm static index integration and
   future stats router mount. No server or package changes made by C.
-- B: claim the database segment, confirm integer timing rules and preview route,
+- B (`ps-Gio1117`, claimed on main): confirm integer timing rules and preview route,
   then review the proposed history/recent shapes and query module interface.
 - Team: confirm statistics approval and record the decision in PROJECT_PLAN.md.
 - C: manually verify browser and deployed behavior after foundation integration;
