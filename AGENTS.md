@@ -1,6 +1,6 @@
 # Project proposal
 
-Build a brain challenge website for two student collaborators. Users play short
+Build a brain challenge website for three student collaborators. Users play short
 games that test reaction speed, accuracy, and problem solving, sometimes using
 distractions or confusing cues. Begin with a reaction speed game; later rotate
 games by day of the week.
@@ -13,9 +13,12 @@ games by day of the week.
   screen game.
 - Additional features, in priority order: daily and weekly winners, statistics
   and a log of every test played, then 1v1 contests and daily game rotations.
-- Proposed advanced features: user accounts and database persistence. Confirm
-  which two features will count for the assignment and assign one to each member
-  before implementation. Statistics remain a planned feature.
+- Three members require three advanced features. Proposed ownership: Member A
+  owns user accounts, Member B owns database persistence, and Member C owns
+  statistics and progress tracking. Statistics requires instructor approval as
+  the third advanced feature; do not assume approval or substitute extra games.
+- Follow `PROJECT_PLAN.md` for scope, interfaces, ownership, milestones, and
+  acceptance criteria. A, B, and C are placeholders until names are supplied.
 - Group member names, feature ownership, and deployment URL are still to be added.
 
 ## Required implementation rules
@@ -42,7 +45,7 @@ games by day of the week.
 - Verify behavior manually. Ask the user for browser console errors and Vercel
   logs when direct inspection of the deployed site is unavailable. Do not claim
   checks passed without evidence.
-- Keep code understandable enough that either group member can explain it.
+- Keep code understandable enough that every group member can explain it.
 - Maintain `README.md` with the description, group members, deployed URL, and
   local setup instructions. Maintain `TESTING.md` with at least 12 manually
   executed deployed-site cases covering valid and invalid inputs, every server
