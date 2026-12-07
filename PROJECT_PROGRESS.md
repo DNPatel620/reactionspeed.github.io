@@ -15,8 +15,8 @@ evidence, outstanding work, and handoffs here. Do not mark planned work complete
 | Member | Owner | Work and next handoff | Status / blocker |
 | --- | --- | --- | --- |
 | A | `DNPatel620` | Express and deployment foundation; hand off deployment and database requirements | A's `member-a/deployment` branch reports local and production connection messages verified; other manual checks pending |
-| B | `ps-Gio1117` | Choose a free SQL database; propose schema, migrations, and connection and query interfaces for A and C | Planned; database choice and interface agreements pending |
-| C | Unclaimed | Define reaction-game screen flow and states; share completed-test payload with B | Planned; statistics requires instructor approval |
+| B | `ps-Gio1117` | Preview validation and database/session planning on `member-b/leaderboards` | Planned; database choice and interface agreements pending |
+| C | Claimed on `member-c/game` (name and handle pending) | Practice game and completed-test payload ready for B's review on C's branch | Branch reports logic checks passed; real API integration, deployed checks and statistics approval pending |
 
 The plan requires deployed verification of each stage before the next stage is
 implemented. Planning and interface agreements may proceed in parallel. Consult
@@ -59,6 +59,23 @@ B will provide A the database and session proposal and C the agreed preview,
 save and history interfaces. Freeze contracts together before implementation.
 
 ## Updates
+
+### 2026-12-07 — Member B branch created
+
+- Member/branch: B (`ps-Gio1117`), `member-b/leaderboards`, created from
+  `main` after fetching GitHub and confirming it matched `origin/main`.
+- Completed: recorded the branch, current Member B tasks, and teammates' reported
+  handoffs in this log and `PROJECT_PLAN.md`. A's deployment report is on
+  `origin/member-a/deployment` (`6f0b058`); C's game and reported checks are on
+  `origin/member-c/game` (`c614d98`). Their branches were not merged here.
+- Next: agree preview payload and error handling with C, implement B's preview
+  validation at the appropriate gate, and propose a verified free SQL provider,
+  schema, connection and persistent-session interface to A.
+- Blockers: database choice and interface agreements remain pending; the practice
+  game and preview route require integration and deployed verification. Statistics
+  requires instructor approval. No application work was completed in this task.
+- Verification: checked branch and Git synchronization and reviewed documentation;
+  no application or deployed tests were run.
 
 ### 2026-12-03 — Member B handoffs and repository update
 
