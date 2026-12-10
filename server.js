@@ -1,5 +1,6 @@
 const express = require('express');
 const path = require('node:path');
+const { router: resultsRouter } = require('./routes/results');
 
 const app = express();
 app.disable('x-powered-by');
@@ -15,7 +16,9 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
 });
 
-// Add teammates' API routers here, before the API not-found handler.
+app.use('/api', resultsRouter);
+
+// Additional API routers belong above the API not-found handler.
 app.use('/api', (req, res) => {
   res.status(404).json({
     error: { code: 'NOT_FOUND', message: 'API route not found.' }

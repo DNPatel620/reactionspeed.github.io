@@ -6,7 +6,8 @@ Three members each own an advanced feature and the interface and server work
 needed to demonstrate it. Working name: Brain Challenge.
 
 Segment A is claimed by the repository owner (`DNPatel620`); add the member's
-preferred name when supplied. Segment B is claimed by `ps-Gio1117`; C remains unclaimed. The supplied
+preferred name when supplied. Segment B is claimed by `ps-Gio1117`; C is claimed
+on `member-c/game`, with name and GitHub handle pending. The supplied
 assignment requires three advanced features for three members.
 User accounts and database are explicitly listed; ask the instructor to approve
 statistics and progress tracking as the third feature before building it for credit.
@@ -21,11 +22,19 @@ direct message to teammates.
 
 | Segment | Claimed by | Current task | Status | Next handoff |
 | --- | --- | --- | --- | --- |
-| A | Repository owner `DNPatel620` (name pending) | Express and deployment foundation on `member-a/deployment` | Foundation files prepared; runtime and deployed checks blocked by missing Node.js/npm and pending Vercel connection | Follow README to run and deploy; record checks in TESTING.md before moving to accounts |
-| B | `ps-Gio1117` | Choose database and define migrations plus connection interface | Planned; claim recorded on `main`; database choice and deployed foundation pending | Share user/session schema and query interface with A; result queries and completed-test contract with C |
-| C | Unclaimed | Screen flow and reaction game states | Planned | Share completed-test payload with B; confirm third-feature approval |
+| A | Repository owner `DNPatel620` (name pending) | Integrated B preview route and C game on member-a/deployment; replied to database proposal | Syntax, game suite and 13 local HTTP tests pass Dec 10; deployed integration pending | Review/deploy integration; B acknowledge docs/SEGMENT_A_HANDOFF.md before account integration |
+| B | `ps-Gio1117` | Preview router and database/session proposal supplied on member-b/leaderboards | Router integrated locally; persistence pending deployed gate and contract | Confirm A's requested query/session signatures; own migrations and data modules |
+| C | Claimed on `member-c/game`; name/handle pending | Game integrated with real preview route on A branch | Local logic/HTTP checks pass; browser/deployed checks pending | Review integration; verify phone/laptop/keyboard; obtain statistics approval |
 
 ### Coordination rules
+
+Production URL: https://brain-challenge-dnpatel620.vercel.app/. Deployment and
+front-end-to-server connection are verified by the user. Node.js 22.23.5 and npm
+10.9.9 are now available. Gameplay and preview validation are implemented together
+on A's branch as of Dec 10; database and accounts remain unimplemented.
+Next gate: B's preview route integrated with C's practice game, including invalid
+input behavior on the deployed site. A handles server wiring and deployment fixes
+while agreeing on the database/session interface with B.
 
 - Claim a segment or task here before editing its files. Do not start another
   member's segment without agreeing on a handoff.

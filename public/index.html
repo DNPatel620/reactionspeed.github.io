@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Five quick reaction trials. Find your rhythm and measure your median reaction time.">
+  <title>Reaction speed · Brain Challenge</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/game.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to game</a>
+  <header class="site-header">
+    <a class="brand" href="/">Brain<span>Challenge</span></a>
+    <nav class="site-nav" aria-label="Main"><a href="/" aria-current="page">Play</a></nav>
+    <span class="practice-label">Guest practice</span>
+  </header>
+  <main id="main" class="page">
+    <div class="intro"><p class="eyebrow">A little focus. A quick response.</p>
+      <h1>How fast is your reaction?</h1>
+      <p>Wait for <strong>GO</strong>, then click, tap, or press Space on the play area.
+        Complete five trials. Lower times are better.</p>
+    </div>
+    <div class="game-layout">
+      <section class="play-section" aria-label="Reaction game">
+        <div class="game-meta"><span id="trial-progress">Trial 1 of 5</span><span>False starts <strong id="false-starts">0</strong></span></div>
+        <button id="play-area" class="play-area" type="button" data-state="ready" aria-describedby="game-instructions">
+          <span id="play-symbol" class="play-symbol" aria-hidden="true">+</span>
+          <span id="play-title" class="play-title">Ready when you are</span>
+          <span id="play-hint" class="play-hint">Click, tap, or press Space to begin</span>
+        </button>
+        <p id="game-instructions" class="status" role="status" aria-live="polite">Start a trial, wait for GO, then respond. Clicking early means trying that trial again.</p>
+        <div class="game-actions"><span>Five trials. Your median is your score.</span><button id="restart" class="button secondary" type="button">Restart test</button></div>
+      </section>
+      <aside class="panel" aria-labelledby="results-heading">
+        <p class="eyebrow">Your session</p><h2 id="results-heading">Every millisecond counts.</h2>
+        <ol id="trial-list" class="trial-list" aria-label="Trial times">
+          <li><span>Trial 1</span><span>—</span></li><li><span>Trial 2</span><span>—</span></li><li><span>Trial 3</span><span>—</span></li><li><span>Trial 4</span><span>—</span></li><li><span>Trial 5</span><span>—</span></li>
+        </ol>
+        <div class="score-block"><span>Median reaction</span><p><strong id="score">—</strong> <span>ms</span></p><small id="score-label">Available after five valid trials</small></div>
+        <p class="practice-note">Practice is private to this page. Results aren’t saved to an account.</p>
+        <div id="verification" hidden><p id="server-status" class="status" role="status"></p><button id="retry-preview" class="button secondary" type="button" hidden>Retry verification</button></div>
+      </aside>
+    </div>
+    <section class="how-it-works" aria-label="Game rules">
+      <div><h2>Wait for the word.</h2><p>The signal appears after 2–5 seconds. Look for GO, not just a color change.</p></div>
+      <div><h2>Keep it consistent.</h2><p>Use the same input each time. Leaving the tab cancels the active trial; your earlier times stay.</p></div>
+      <div><h2>A casual challenge.</h2><p>Valid times are 100–2000 ms. Device timing varies; this is a game, not a medical test.</p></div>
+    </section>
+    <noscript><p class="panel">Enable JavaScript to play this reaction game.</p></noscript>
+  </main>
+  <footer class="page site-footer">Brain Challenge <span>Find your focus. Try again.</span></footer>
+</body>
+</html>

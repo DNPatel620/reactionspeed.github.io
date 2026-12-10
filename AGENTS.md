@@ -19,10 +19,12 @@ games by day of the week.
   the third advanced feature; do not assume approval or substitute extra games.
 - Follow `PROJECT_PLAN.md` for scope, interfaces, ownership, milestones, and
   acceptance criteria. Segment A is claimed by the repository owner (`DNPatel620`);
-  B and C remain unclaimed until teammates choose their roles.
+  Segment B is claimed by `ps-Gio1117`; C is claimed on `member-c/game`, with
+  preferred name and GitHub handle pending.
 - Before starting work, read the team status and handoffs section in
   `PROJECT_PLAN.md`. Update the claim, branch, status, blockers, and handoffs at
   the end of each task. Respect the file ownership listed there.
+  Record dated communication and handoff details in `PROJECT_PROGRESS.md`.
 - Group member names and the deployment URL are still to be added.
 
 ## Required implementation rules
@@ -67,6 +69,14 @@ games by day of the week.
   secrets before committing. Use a descriptive commit message.
 - Push the current working branch to `origin`; establish upstream tracking if
   needed. Do not switch branches or merge into `main` merely to publish changes.
+- After every successful push, fetch `origin` and inspect new project progress
+  and plan updates on the current upstream, `origin/main`, and active teammate
+  branches. Safely integrate current-upstream/main changes into the working branch
+  when clean; preserve all members' work. Read teammate branch communication and
+  record relevant updates with their branch/commit and verification status, without
+  automatically merging unfinished feature code. If integration needs another
+  commit/push, repeat the fetch/review afterward. Report blockers or new handoffs;
+  do not create empty commits or claim continuous background synchronization.
 - Never force-push, discard a collaborator's work, or rewrite published history.
   If the remote has moved, integrate safely and rerun relevant checks. If a
   conflict cannot be resolved confidently, report it rather than overwriting it.
