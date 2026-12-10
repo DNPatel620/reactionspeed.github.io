@@ -14,9 +14,9 @@ evidence, outstanding work, and handoffs here. Do not mark planned work complete
 
 | Member | Owner | Work and next handoff | Status / blocker |
 | --- | --- | --- | --- |
-| A | `DNPatel620` | Foundation deployed; needs B's database and session contract before integrating accounts | Local and production connection verified by user Dec 3; other manual checks pending |
-| B | `ps-Gio1117` | Choose a free SQL database; propose schema, migrations, and connection and query interfaces for A and C | Planned; database choice pending; A has verified the foundation connection |
-| C | Claimed on `member-c/game`; preferred name and GitHub handle pending | Practice game and layout implemented on that branch; payload ready for B's review | Branch-reported logic checks passed; review, real API integration, deployed checks and statistics approval pending |
+| A | `DNPatel620` | Mounted B's router and integrated C's game on member-a/deployment; replied to B's data/session proposal | Syntax, C logic tests and 13 real local HTTP tests passed Dec 10; deployed integration checks pending |
+| B | `ps-Gio1117` | Supplied preview router and Neon/PostgreSQL proposal on member-b/leaderboards | Router integrated locally by A; acknowledge A's requested data/session signatures; persistence not implemented |
+| C | Claimed on `member-c/game`; preferred name and GitHub handle pending | Practice game integrated by A with B's real preview endpoint | Logic and local HTTP checks pass; browser/deployed checks and statistics approval pending |
 
 The plan requires deployed verification of each stage before the next stage is
 implemented. Planning and interface agreements may proceed in parallel. Consult
@@ -60,7 +60,8 @@ save and history interfaces. Freeze contracts together before implementation.
 
 ## Project plan progression
 
-All entries below occurred on December 3, 2026. Completion means only the scope
+The following original milestones occurred on December 3, 2026; later work is
+recorded in dated updates below. Completion means only the scope
 and evidence stated here. Branch work is distinguished from merged production work.
 
 | Milestone | Work completed | Evidence and release status |
@@ -91,9 +92,10 @@ the next gate remains the practice game plus real server validation.
 | C | Supply preferred name/handle, reviewable game PR and completed-test contract; agree preview/retry behavior with B and layout/navigation handoff; obtain third-feature approval with the team | Existing work on member-c/game needs review and real preview endpoint; record phone/laptop/keyboard and actual deployed outcomes; implement statistics only after approval and dependencies |
 | All three | Agree interfaces before changing shared contracts; review one another's PRs; keep the log and plan current; finish required manual tests, demo and individual reports | Keep planned, implemented, merged, deployed and verified statuses distinct; record three useful prompts and an actual Codex error/fix for each person's report |
 
-No database/provider contract, accounts, saved results, leaderboards or statistics
-has been verified as implemented in the inspected branches. Additional games and
-1v1 remain extensions. Do not treat C's mocked API checks as a working server route.
+As of December 10, accounts, persistent database storage, saved results,
+leaderboards and statistics remain unimplemented in this integration. Additional
+games and 1v1 remain extensions. The preview endpoint now has real local HTTP
+evidence, while production game/validation evidence remains pending.
 
 ## Repository synchronization after every push
 
@@ -111,6 +113,39 @@ unseen progress updates remain at that fetch. No empty commits or background pol
 are required; this runs during active tasks and cannot promise to see future pushes.
 
 ## Updates
+
+### 2026-12-10 — Member A completed preview integration and proposal review
+
+- Member/branch: A, `member-a/deployment`. Fetched GitHub and reviewed B's new
+  branch at `5fa4fea`, its PROJECT_PROGRESS.md and MEMBER_B_PROPOSAL.md, and C's
+  review-ready game at `c614d98`. Main is still `96d29f0`; no main merge performed.
+- B's branch reports a production health screenshot showing `{"status":"ok"}`
+  without a visible status code, 14 isolated router assertions, and no prior real
+  HTTP tests. Those are B's reported results; A adds independent local HTTP checks.
+- Completed B's request: imported its unchanged routes/results.js and mounted its
+  exported router at `/api` before the API 404 in server.js. Accepted the preview
+  payload/median contract. No additional runtime dependency was required.
+- Completed C's integration handoff: imported its unchanged index, shared CSS,
+  game module, deterministic tests and design/manual-check documents. The root
+  now serves the reaction game; deployment.html remains independently accessible.
+  Imported only the supplied integration files, not teammates' unfinished code.
+- Verification: npm run check passed. npm test passed C's game suite and all
+  13 real Express HTTP tests, including median 250 for the fixture, empty/malformed
+  input, invalid times/fields, 8 KB limit, 415 types, root/assets, health and 404.
+  No production or visual/mobile browser tests are claimed for this new version.
+- A's response to B: see docs/SEGMENT_A_HANDOFF.md. A accepts the Neon PostgreSQL
+  direction and requests pg, reusable pooled TLS access, direct migration URL,
+  UUID user IDs, defined user query signatures, hashed-token database sessions,
+  rotation/revocation/expiry and a shared atomic attempt-limit interface. These
+  are A's requested agreements; B must acknowledge or revise before implementation.
+- B next: acknowledge that handoff, then provide migrations/data modules after
+  the deployed game/route gate. C next: review the real API behavior, confirm
+  payload/retry handling and perform deployed keyboard/phone/laptop cases.
+- A next: publish this tested integration for PR/Vercel-preview review, record
+  real deployed valid/invalid responses, then implement accounts with B's data
+  layer. Main/production still lack this integration until reviewed deployment.
+- Updated README, TESTING.md and PROJECT_PLAN.md with actual scope and evidence.
+  No database provisioned, credentials configured, or account routes claimed.
 
 ### 2026-12-03 — Progress history and synchronization workflow
 

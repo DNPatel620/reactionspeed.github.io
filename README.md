@@ -12,7 +12,9 @@ and personal statistics (third advanced feature pending instructor approval).
 
 Read [PROJECT_PLAN.md](PROJECT_PLAN.md) for ownership, status, handoffs, and API
 contracts. Segment A's foundation was merged in PR #1 and deployed to Vercel.
-The temporary setup page is not the reaction game.
+The integration branch now includes C's reaction game and B's preview validation
+route. This integrated version has not yet been merged to main or verified in
+production. The deployment check remains at `/deployment.html`.
 
 Record team updates in [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md); deployed test
 results belong in [TESTING.md](TESTING.md).
@@ -24,10 +26,12 @@ Install Node.js 22 with npm first. From this directory:
 ```sh
 npm ci
 npm run check
+npm test
 npm start
 ```
 
-Open `http://localhost:3000` and use the server connection button. Development
+Open `http://localhost:3000` to play five trials and see server validation.
+Use `/deployment.html` for the server connection button. Development
 mode is `npm run dev`. `GET /api/health` should return `{"status":"ok"}`.
 No environment variables or database are needed for this foundation. The server
 uses `PORT` if supplied, otherwise 3000. Authentication is not implemented yet.
@@ -46,7 +50,8 @@ Other manual checks remain pending in `TESTING.md`.
 1. Import `DNPatel620/reactionspeed.github.io` in Vercel using the free plan.
 2. Keep the repository root as the project root and select or confirm Express
    detection. Keep framework defaults; do not set a static-only output directory.
-3. Use branch previews for subsequent work when available. The initial foundation
+3. Preview `member-a/deployment` to test the integrated game and preview API.
+   The initial foundation
    was merged to `main` before the first production deployment.
 4. Open `/deployment.html` and check the server connection; also open `/api/health`.
 5. Record the URL and actual results in `TESTING.md`, then review and merge.
@@ -58,6 +63,9 @@ root `server.js` exports the app and static files live in `public`. No custom
 run this Express server, even though the repository name ends in `github.io`.
 
 ## Handoff to teammates
+
+A's response to B's database and session proposal is in
+[docs/SEGMENT_A_HANDOFF.md](docs/SEGMENT_A_HANDOFF.md).
 
 A owns `server.js` and package changes. Request router mounts from A before the
 API 404 handler. B owns database migrations; A needs the agreed user and session

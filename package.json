@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "check": "node --check server.js && node --check public/js/deployment.js"
+    "check": "node --check server.js && node --check routes/results.js && node --check public/js/deployment.js && node --check public/js/game.js",
+    "test": "node tests/game.test.cjs && node --test tests/preview.test.cjs"
   },
   "engines": {
     "node": "22.x"

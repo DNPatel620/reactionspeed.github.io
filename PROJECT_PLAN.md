@@ -22,15 +22,16 @@ direct message to teammates.
 
 | Segment | Claimed by | Current task | Status | Next handoff |
 | --- | --- | --- | --- | --- |
-| A | Repository owner `DNPatel620` (name pending) | Foundation merged in PR #1; follow-up records on `member-a/deployment` | Verified local and production connection by user on Dec 3; syntax checks passed; remaining manual checks pending | B/C can proceed to preview route and practice-game stage; A needs B's database interface before account integration |
-| B | `ps-Gio1117` | Choose database and define migrations plus connection interface | Planned; claim recorded on `main`; database choice pending; foundation connection verified by A | Share user/session schema and query interface with A; result queries and completed-test contract with C |
-| C | Claimed on `member-c/game`; name/handle pending | Design and practice game implemented on C's branch | Branch-reported logic checks passed; review, actual API and deployed checks pending | Confirm payload with B; provide reviewable PR; obtain statistics approval |
+| A | Repository owner `DNPatel620` (name pending) | Integrated B preview route and C game on member-a/deployment; replied to database proposal | Syntax, game suite and 13 local HTTP tests pass Dec 10; deployed integration pending | Review/deploy integration; B acknowledge docs/SEGMENT_A_HANDOFF.md before account integration |
+| B | `ps-Gio1117` | Preview router and database/session proposal supplied on member-b/leaderboards | Router integrated locally; persistence pending deployed gate and contract | Confirm A's requested query/session signatures; own migrations and data modules |
+| C | Claimed on `member-c/game`; name/handle pending | Game integrated with real preview route on A branch | Local logic/HTTP checks pass; browser/deployed checks pending | Review integration; verify phone/laptop/keyboard; obtain statistics approval |
 
 ### Coordination rules
 
 Production URL: https://brain-challenge-dnpatel620.vercel.app/. Deployment and
 front-end-to-server connection are verified by the user. Node.js 22.23.5 and npm
-10.9.9 are now available. Database, accounts, and gameplay are not implemented.
+10.9.9 are now available. Gameplay and preview validation are implemented together
+on A's branch as of Dec 10; database and accounts remain unimplemented.
 Next gate: B's preview route integrated with C's practice game, including invalid
 input behavior on the deployed site. A handles server wiring and deployment fixes
 while agreeing on the database/session interface with B.
