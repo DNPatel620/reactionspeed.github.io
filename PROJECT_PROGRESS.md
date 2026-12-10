@@ -114,6 +114,16 @@ are required; this runs during active tasks and cannot promise to see future pus
 
 ## Updates
 
+### 2026-12-10 — Phone median reported
+
+- Member/branch: A, member-a/deployment. User reported a phone median of 264 ms.
+  Recorded the observed scope in TESTING.md as G04.
+- Phone gameplay produced a result; matching server response, usable layout/no
+  sideways scrolling and intentional false-start/retry remain unconfirmed.
+- No new application checks run for this documentation-only update. The full
+  deployed validation/mobile gate remains pending; B's database/session contract
+  acknowledgment is still needed for account integration.
+
 ### 2026-12-10 — Stable production address confirmed
 
 - Member/branch: A, member-a/deployment. User checked
