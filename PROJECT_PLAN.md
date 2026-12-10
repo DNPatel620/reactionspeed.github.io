@@ -22,7 +22,7 @@ direct message to teammates.
 
 | Segment | Claimed by | Current task | Status | Next handoff |
 | --- | --- | --- | --- | --- |
-| A | Repository owner `DNPatel620` (name pending) | Integrated B preview route and C game on member-a/deployment; replied to database proposal | Syntax, game suite and 13 local HTTP tests pass Dec 10; deployed integration pending | Review/deploy integration; B acknowledge docs/SEGMENT_A_HANDOFF.md before account integration |
+| A | Repository owner `DNPatel620` (name pending) | Integration merged in PR #2; database proposal response supplied | Local tests pass; user screenshot confirms deployed five-trial/server median 291 ms; invalid/phone/stable-alias checks pending | Finish deployed checks; B acknowledge docs/SEGMENT_A_HANDOFF.md before account integration |
 | B | `ps-Gio1117` | Preview router and database/session proposal supplied on member-b/leaderboards | Router integrated locally; persistence pending deployed gate and contract | Confirm A's requested query/session signatures; own migrations and data modules |
 | C | Claimed on `member-c/game`; name/handle pending | Game integrated with real preview route on A branch | Local logic/HTTP checks pass; browser/deployed checks pending | Review integration; verify phone/laptop/keyboard; obtain statistics approval |
 

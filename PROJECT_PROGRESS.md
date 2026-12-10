@@ -114,6 +114,28 @@ are required; this runs during active tasks and cannot promise to see future pus
 
 ## Updates
 
+### 2026-12-10 — PR 2 merged and deployed game playthrough observed
+
+- A branch synchronized with main at `08459d3`, confirming PR #2 merged the
+  game/router integration and shared progress records.
+- User supplied a deployed-game screenshot: trials 1011, 224, 354, 291 and
+  262 ms; local median 291 ms and visible server response 291 ms across five
+  trials. Counter shows one false start. Recorded actual scope as G01/G02 in
+  TESTING.md. The screenshot shows a deployment-specific URL, not the stable alias.
+- Happy-path deployed integration is verified for the shown deployment. Invalid
+  requests, browser Network status/body, phone layout and stable alias remain
+  pending; the full release gate is not yet complete.
+- Reviewed newer C branch `01b6425`: C confirms B's preview contract and reports
+  improved navigation recovery and game/real-handler simulation checks. C also
+  reports user confirmation of instructor approval for statistics. This is
+  teammate-reported approval; C's newer implementation was not merged here.
+- C's earlier report that production preview returned 404 predates this new
+  successful screenshot; stable production alias still needs an explicit check.
+- Next A/team: finish deployed invalid-input and phone checks; B acknowledge the
+  data/session handoff; review C's newer recovery changes. Accounts follow the
+  gate and B's database implementation. No new application tests run for this
+  documentation-only update.
+
 ### 2026-12-10 — Member A completed preview integration and proposal review
 
 - Member/branch: A, `member-a/deployment`. Fetched GitHub and reviewed B's new

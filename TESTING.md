@@ -24,10 +24,27 @@ Member B's December 10 branch log reports a screenshot of production
 `/api/health` showing `{"status":"ok"}`; the HTTP status was not visible.
 This is teammate-reported evidence, not an independent check by A.
 
-The integrated game/preview route still needs Vercel preview verification. Use
+The integrated game/preview route has one successful deployed playthrough recorded
+below; invalid-input and responsive checks remain pending. Use
 [C's manual cases](docs/SEGMENT_C_TESTING.md) and exercise the valid fixture and
 400/413/415 cases above against the deployed URL. Record actual outcomes before
 calling the server-route/application gate complete.
+
+## December 10 deployed game evidence
+
+Tester: repository owner, screenshot supplied in chat. The address bar shows a
+deployment-specific Vercel URL; this screenshot alone does not establish that the
+stable production alias serves the same version. PR #2 is merged on main at
+`08459d3`.
+
+| ID | Item | Steps | Expected | Actual |
+| --- | --- | --- | --- | --- |
+| G01 | Completed game and preview response | Open deployed game and complete five valid trials | Local and server median agree across five trials | Passed in screenshot: times 1011, 224, 354, 291 and 262 ms; median 291 ms; visible server response confirms 291 ms across 5 trials |
+| G02 | False-start display | Inspect counter after playthrough | Recorded false starts are visible | Screenshot shows count 1; triggering/retry behavior was not directly observed |
+
+Network response details, deployed invalid inputs, 375px phone layout and stable
+production-alias verification remain pending. The screenshot is at browser zoom
+70%; it is not evidence of a phone viewport test.
 
 | ID | Item | Steps | Expected | Actual |
 | --- | --- | --- | --- | --- |
