@@ -4,6 +4,7 @@
 .aim-crosshair { font-size: 3.5rem; line-height: 1; color: #9be8e0; font-weight: 300; }
 .aim-overlay h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); margin-bottom: .25rem; letter-spacing: -.04em; }
 .aim-overlay p { color: #bac7dc; max-width: 23rem; }
+.aim-overlay .aim-start { pointer-events: auto; margin-top: .5rem; }
 .aim-target { position: absolute; width: 56px; height: 56px; padding: 0; border: 2px solid #e6fffb; border-radius: 50%; color: #082d29; background: #9be8e0; box-shadow: 0 0 24px #9be8e022; cursor: crosshair; touch-action: manipulation; }
 .aim-target::before, .aim-target span { content: ''; position: absolute; border: 1px solid #23655e; border-radius: 50%; inset: 10px; pointer-events: none; }
 .aim-target span { inset: 23px; border: 0; background: #123f3a; }

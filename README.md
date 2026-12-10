@@ -18,12 +18,16 @@ play, server response and false-start retry. Remaining checks are in TESTING.md.
 The deployment check remains at `/deployment.html`.
 
 The new Aim Trainer is at `/aim-trainer.html`, linked from the reaction page.
-Play a 30-second round: each hit moves the target, and shots outside it count as
+Press Start round in the play area, then hit the centered starter target to
+begin the 30-second clock. The starter is unscored; preparation time and misses
+before it do not affect results. Each subsequent hit moves the target, and shots outside it count as
 misses. Results show hits, misses, accuracy and mean time to hit each target.
 Leaving the page cancels the round; restart resets all scores. Mouse, touch and
 keyboard practice are supported. Aim Trainer is local guest practice without a
-server scoring/saving endpoint. It is on `member-a/deployment`, pending review and
-deployment. Run `npm start` and open `http://localhost:3000/aim-trainer.html`.
+server scoring/saving endpoint. Merged in PR #3 and live at
+https://brain-challenge-dnpatel620.vercel.app/aim-trainer.html. The user confirmed
+a completed deployed round; other manual checks remain pending in TESTING.md.
+Run `npm start` and open `http://localhost:3000/aim-trainer.html` locally.
 
 Record team updates in [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md); deployed test
 results belong in [TESTING.md](TESTING.md).

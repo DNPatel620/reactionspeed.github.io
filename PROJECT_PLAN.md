@@ -22,7 +22,7 @@ direct message to teammates.
 
 | Segment | Claimed by | Current task | Status | Next handoff |
 | --- | --- | --- | --- | --- |
-| A | Repository owner `DNPatel620` (name pending) | User-requested Aim Trainer built on member-a/deployment; database proposal response supplied | Reaction phone checks reported; Aim Trainer local tests pass, browser/deployed checks pending | Review/deploy Aim Trainer; finish reaction gate; B acknowledge data/session contract before accounts |
+| A | Repository owner `DNPatel620` (name pending) | Aim Trainer deployed; new center-target start flow on member-a/deployment | Previous deployed round confirmed; updated start flow passes 22 Node tests plus game suite, browser/deployment check pending | Review/deploy start-flow change; finish reaction gate; B acknowledge data/session contract before accounts |
 | B | `ps-Gio1117` | Preview router and database/session proposal supplied on member-b/leaderboards | Router integrated locally; persistence pending deployed gate and contract | Confirm A's requested query/session signatures; own migrations and data modules |
 | C | Claimed on `member-c/game`; name/handle pending | Game integrated with real preview route on A branch | Local logic/HTTP checks pass; browser/deployed checks pending | Review integration; verify phone/laptop/keyboard; obtain statistics approval |
 

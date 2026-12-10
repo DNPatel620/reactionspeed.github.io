@@ -26,11 +26,11 @@
       <section aria-label="Aim challenge">
         <div class="game-meta"><span id="aim-round-label">Ready to play</span><span>Time left <strong id="aim-time">30.0 s</strong></span></div>
         <div id="aim-arena" class="aim-arena" aria-label="Target practice area">
-          <div id="aim-overlay" class="aim-overlay"><span class="aim-crosshair" aria-hidden="true">+</span><h2 id="aim-title">Make every shot count.</h2><p id="aim-hint">Press Start round, then click or tap the circles.</p></div>
+          <div id="aim-overlay" class="aim-overlay"><span class="aim-crosshair" aria-hidden="true">+</span><h2 id="aim-title">Make every shot count.</h2><p id="aim-hint">Press Start round, then hit the center target to start the clock.</p><button id="aim-start" class="button aim-start" type="button">Start round</button></div>
           <button id="aim-target" class="aim-target" type="button" aria-label="Hit target" hidden><span aria-hidden="true"></span></button>
         </div>
-        <p id="aim-status" class="status" role="status" aria-live="polite">The clock starts when you press Start round. A click outside the target counts as a miss.</p>
-        <div class="game-actions"><span>30 seconds. One target at a time.</span><button id="aim-start" class="button aim-start" type="button">Start round</button></div>
+        <p id="aim-status" class="status" role="status" aria-live="polite">Press Start round, then hit the center target to begin. The starter target is not scored.</p>
+        <div class="game-actions"><span>30 seconds. One target at a time.</span><button id="aim-restart" class="button secondary" type="button" hidden>Restart round</button></div>
       </section>
       <aside class="panel" aria-labelledby="aim-results-heading">
         <p class="eyebrow">Your session</p><h2 id="aim-results-heading">Speed meets precision.</h2>
@@ -44,7 +44,7 @@
       </aside>
     </div>
     <section class="how-it-works" aria-label="Aim Trainer rules">
-      <div><h2>Follow the circles.</h2><p>Only shots inside the play area count. Hits move the target; misses leave it in place.</p></div>
+      <div><h2>Start in the center.</h2><p>The center target starts the clock and is not scored. After that, hits move the target and shots outside it count as misses.</p></div>
       <div><h2>Stay accurate.</h2><p>Accuracy is hits divided by all shots. Average time per hit measures how long you take to hit each target, including misses.</p></div>
       <div><h2>Choose your input.</h2><p>Use a mouse or touch. Keyboard practice also works: focus the target and press Enter or Space. Leaving the page cancels the round.</p></div>
     </section>

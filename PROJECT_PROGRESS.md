@@ -14,7 +14,7 @@ evidence, outstanding work, and handoffs here. Do not mark planned work complete
 
 | Member | Owner | Work and next handoff | Status / blocker |
 | --- | --- | --- | --- |
-| A | `DNPatel620` | Mounted B's router and integrated C's game on member-a/deployment; replied to B's data/session proposal | Syntax, C logic tests and 13 real local HTTP tests passed Dec 10; deployed integration checks pending |
+| A | `DNPatel620` | Reaction integration and Aim Trainer merged/deployed; database/session proposal response supplied | User confirms reaction desktop/phone behavior and completed live Aim Trainer round; remaining manual cases and B data layer pending |
 | B | `ps-Gio1117` | Supplied preview router and Neon/PostgreSQL proposal on member-b/leaderboards | Router integrated locally by A; acknowledge A's requested data/session signatures; persistence not implemented |
 | C | Claimed on `member-c/game`; preferred name and GitHub handle pending | Practice game integrated by A with B's real preview endpoint | Logic and local HTTP checks pass; browser/deployed checks and statistics approval pending |
 
@@ -113,6 +113,39 @@ unseen progress updates remain at that fetch. No empty commits or background pol
 are required; this runs during active tasks and cannot promise to see future pushes.
 
 ## Updates
+
+### 2026-12-10 — Aim Trainer starts timing from a centered target
+
+- A, member-a/deployment. At user request moved Start round into the center
+  overlay. Pressing it arms an untimed centered target; hitting that target
+  begins the full 30 seconds and moves to the first scored target.
+- The starter is unscored to exclude setup delay from accuracy and average time.
+  Before starting, blank clicks are ignored. Restart re-arms, resize preserves
+  the centered starter and leaving the page cancels either armed or active play.
+- Added an explicit armed state and updated instructions/accessible target label.
+  Preserved existing pointer deduplication and keyboard activation behavior.
+- Verification: syntax and 22 Node tests plus C's game suite pass, including
+  a simulated 60-second wait before starter activation, setup misses, first
+  timed hit, deadline, restart, resize and cancellation. Browser/deployed check
+  for this changed flow remains pending in TESTING.md.
+- Fetched GitHub before editing; no new teammate updates. No database, account
+  or reaction-game changes. Next: review/deploy the new start flow and test it
+  with mouse, touch and keyboard.
+
+### 2026-12-10 — Aim Trainer deployed and completed round verified
+
+- Member/branch: A, member-a/deployment. Fetched and fast-forwarded to main's
+  PR #3 merge `7d180d2`. No new B/C branch updates found.
+- User reports the Aim Trainer live and working and supplied a screenshot at
+  https://brain-challenge-dnpatel620.vercel.app/aim-trainer.html: round complete,
+  0.0 seconds, 55 hits, 16 misses, 77% accuracy and 543 ms average time per hit.
+- Recorded this evidence in A02 in TESTING.md. Accuracy matches 55/71 rounded;
+  average cannot be independently recomputed from the screenshot. Guest practice
+  remains unsaved as designed. Other manual tests are not marked passed.
+- Next: phone/touch, restart, tab cancellation, keyboard, zero-shot and late-input
+  checks for Aim Trainer; finish reaction invalid-input gate. B still needs to
+  acknowledge the data/session response and supply the agreed implementation.
+- Documentation-only update; no application code changed or runtime checks rerun.
 
 ### 2026-12-10 — Aim Trainer extension implemented at user request
 

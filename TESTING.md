@@ -2,6 +2,19 @@
 
 ## Aim Trainer local checks and pending manual cases
 
+Start-flow update: Start round is now inside the arena. It reveals a centered,
+unscored starter target while the clock stays at 30 seconds. Only hitting that
+target begins the timed round. Restart prepares the same center-target step.
+Syntax and all 22 Node tests plus C's suite pass, including delayed starter
+activation, ignored setup misses, starter-click deduplication, centered placement,
+resize while armed, cancellation and restart. This updated flow is not yet
+browser/deployment verified; the earlier A02 screenshot predates this change.
+
+Manual check pending: press Start round, wait at least 10 seconds, miss the
+center target once, then hit it. Expect 30.0 seconds and zero shots before the
+hit; afterward the timer runs, hits remain zero until the next target, and normal
+scoring starts. Repeat with touch and keyboard; verify the in-arena button.
+
 December 10: syntax checks and `npm test` passed, including 20 Node tests plus
 C's reaction-game suite. Aim coverage includes hits/misses and accuracy, average
 time including misses, deadline rejection even with delayed callbacks, empty
@@ -15,13 +28,20 @@ and phone checks could not be performed in this session.
 | ID | Item | Steps | Expected | Actual |
 | --- | --- | --- | --- | --- |
 | A01 | Navigation | Open reaction page and follow Aim Trainer; return using Reaction speed link | Both games reachable on separate pages | Pending |
-| A02 | Full round | Start, hit multiple targets, wait 30 seconds | Target moves on hits; final score appears; no further shots accepted | Pending |
+| A02 | Full round | Start, hit multiple targets, wait 30 seconds | Target moves on hits; final score appears; no further shots accepted | Completed round confirmed by user screenshot Dec 10 at stable production URL: 0.0 s, 55 hits, 16 misses, 77% accuracy, 543 ms average. Movement during play and post-timeout input rejection not separately observed |
 | A03 | Misses | Hit once and click the blank arena once | 1 hit, 1 miss, 50% accuracy | Pending |
-| A04 | Restart | Restart during play and after completion | 30 seconds and all counters reset; only one timer runs | Pending |
+| A04 | Restart | Restart during play and after completion, then hit center target | Counters reset; no timer before center hit, one timer afterward | Pending |
 | A05 | Cancellation | Switch tabs during play and return; repeat with back/forward navigation | Cancelled round, hidden target, usable restart | Pending |
 | A06 | Phone | Play with taps at phone width; rotate device | Entire target in arena; controls usable; no sideways scrolling or doubled hits | Pending |
 | A07 | Keyboard | Tab to Start, activate it, use focused target with Enter/Space | Hits register once per activation and focus is visible | Pending |
 | A08 | Empty round | Start and make no shots until time expires | 0 hits/misses; accuracy and average display an em dash | Pending |
+
+Deployed evidence: user reported the page live and working and supplied a screenshot
+of https://brain-challenge-dnpatel620.vercel.app/aim-trainer.html showing the A02
+results and Play again button. Accuracy is consistent with rounding 55/71 to 77%.
+Average time is observed, not independently recomputed without individual hit
+times. Other Aim Trainer cases remain pending; screenshot zoom is 70%, not a
+phone viewport check. PR #3 merged at `7d180d2`.
 
 Deployment URL: https://brain-challenge-dnpatel620.vercel.app/
 Test date: December 3, 2026 (America/New_York). Tester: repository owner, via

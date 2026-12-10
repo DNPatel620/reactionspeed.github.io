@@ -16,7 +16,7 @@ async function setup() {
     if (!elements.has(id)) elements.set(id, {
       textContent: '', hidden: false, style: {},
       clientWidth: 300, clientHeight: 360, offsetWidth: 56, offsetHeight: 56,
-      focus() {}, addEventListener(type, fn) { handlers.set(`${id}:${type}`, fn); }
+      focus() {}, setAttribute() {}, addEventListener(type, fn) { handlers.set(`${id}:${type}`, fn); }
     });
     return elements.get(id);
   }
@@ -33,13 +33,14 @@ async function setup() {
     element, document, intervals,
     emit(key, event = {}) { handlers.get(key)(event); },
     time(value) { now = value; },
+    begin() { handlers.get('aim-start:click')(); handlers.get('aim-target:click')({ detail: 0 }); },
     hit() { handlers.get('aim-arena:pointerdown')({ isPrimary: true, button: 0, target: { closest: () => element('aim-target') } }); }
   };
 }
 
 test('pointer hit scores once, keyboard works, and a missed shot affects accuracy', async () => {
   const ui = await setup();
-  ui.emit('aim-start:click');
+  ui.begin();
   ui.time(250);
   ui.hit();
   ui.emit('aim-target:click', { detail: 1 });
@@ -56,10 +57,12 @@ test('pointer hit scores once, keyboard works, and a missed shot affects accurac
 
 test('restarting replaces the timer and timeout hides the target', async () => {
   const ui = await setup();
-  ui.emit('aim-start:click');
+  ui.begin();
   ui.time(100);
   ui.hit();
-  ui.emit('aim-start:click');
+  ui.emit('aim-restart:click');
+  assert.equal(ui.intervals.size, 0);
+  ui.hit();
   assert.equal(ui.intervals.size, 1);
   assert.equal(ui.element('aim-hits').textContent, 0);
   ui.time(30100);
@@ -73,14 +76,50 @@ test('restarting replaces the timer and timeout hides the target', async () => {
 
 test('leaving the tab cancels the round and permits a fresh start', async () => {
   const ui = await setup();
-  ui.emit('aim-start:click');
+  ui.begin();
   ui.document.hidden = true;
   ui.emit('document:visibilitychange');
   assert.equal(ui.intervals.size, 0);
   assert.equal(ui.element('aim-round-label').textContent, 'Round cancelled');
   assert.equal(ui.element('aim-target').hidden, true);
   ui.document.hidden = false;
-  ui.emit('aim-start:click');
+  ui.begin();
   assert.equal(ui.element('aim-target').hidden, false);
   assert.equal(ui.intervals.size, 1);
+});
+
+test('start arms a centered target without spending time or counting preparation shots', async () => {
+  const ui = await setup();
+  ui.emit('aim-start:click');
+  assert.equal(ui.element('aim-target').style.left, '122px');
+  assert.equal(ui.element('aim-target').style.top, '152px');
+  assert.equal(ui.intervals.size, 0);
+  ui.time(60000);
+  ui.emit('aim-arena:pointerdown', { isPrimary: true, button: 0, target: { closest: () => null } });
+  assert.equal(ui.element('aim-misses').textContent, 0);
+  assert.equal(ui.element('aim-time').textContent, '30.0 s');
+  ui.hit();
+  assert.equal(ui.intervals.size, 1);
+  assert.equal(ui.element('aim-hits').textContent, 0);
+  ui.emit('aim-target:click', { detail: 1 });
+  assert.equal(ui.element('aim-hits').textContent, 0);
+  ui.time(60500);
+  ui.hit();
+  assert.equal(ui.element('aim-hits').textContent, 1);
+  assert.equal(ui.element('aim-average').textContent, '500 ms');
+  ui.time(90000);
+  [...ui.intervals.values()][0]();
+  assert.equal(ui.element('aim-round-label').textContent, 'Round complete');
+});
+
+test('waiting center target recenters on resize and cancels on navigation', async () => {
+  const ui = await setup();
+  ui.emit('aim-start:click');
+  ui.element('aim-arena').clientWidth = 400;
+  ui.emit('window:resize');
+  assert.equal(ui.element('aim-target').style.left, '172px');
+  ui.emit('window:pagehide');
+  assert.equal(ui.element('aim-target').hidden, true);
+  assert.equal(ui.element('aim-round-label').textContent, 'Round cancelled');
+  assert.equal(ui.intervals.size, 0);
 });
