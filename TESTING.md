@@ -1,5 +1,28 @@
 # Manual deployed testing
 
+## Aim Trainer local checks and pending manual cases
+
+December 10: syntax checks and `npm test` passed, including 20 Node tests plus
+C's reaction-game suite. Aim coverage includes hits/misses and accuracy, average
+time including misses, deadline rejection even with delayed callbacks, empty
+rounds, cancellation, restart reset, pointer/click deduplication, keyboard click
+activation, target placement bounds in a simulated 300px arena, timer cleanup,
+and page visibility cancellation. HTTP checks returned 200 for the new page,
+CSS, script and scoring module. These are local automated checks, not deployed
+manual results. The browser access host was unavailable, so rendered desktop
+and phone checks could not be performed in this session.
+
+| ID | Item | Steps | Expected | Actual |
+| --- | --- | --- | --- | --- |
+| A01 | Navigation | Open reaction page and follow Aim Trainer; return using Reaction speed link | Both games reachable on separate pages | Pending |
+| A02 | Full round | Start, hit multiple targets, wait 30 seconds | Target moves on hits; final score appears; no further shots accepted | Pending |
+| A03 | Misses | Hit once and click the blank arena once | 1 hit, 1 miss, 50% accuracy | Pending |
+| A04 | Restart | Restart during play and after completion | 30 seconds and all counters reset; only one timer runs | Pending |
+| A05 | Cancellation | Switch tabs during play and return; repeat with back/forward navigation | Cancelled round, hidden target, usable restart | Pending |
+| A06 | Phone | Play with taps at phone width; rotate device | Entire target in arena; controls usable; no sideways scrolling or doubled hits | Pending |
+| A07 | Keyboard | Tab to Start, activate it, use focused target with Enter/Space | Hits register once per activation and focus is visible | Pending |
+| A08 | Empty round | Start and make no shots until time expires | 0 hits/misses; accuracy and average display an em dash | Pending |
+
 Deployment URL: https://brain-challenge-dnpatel620.vercel.app/
 Test date: December 3, 2026 (America/New_York). Tester: repository owner, via
 manual browser checks reported in chat.

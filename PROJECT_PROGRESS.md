@@ -114,6 +114,30 @@ are required; this runs during active tasks and cannot promise to see future pus
 
 ## Updates
 
+### 2026-12-10 — Aim Trainer extension implemented at user request
+
+- Member/branch: A, member-a/deployment. User explicitly requested starting Aim
+  Trainer now despite the original extension gate; recorded this scope change
+  in PROJECT_PLAN.md. No new GitHub changes were found before implementation.
+- Added public/aim-trainer.html, page-specific CSS, aim-trainer.js and the separate
+  aim-round.mjs timing/scoring model. Reused shared styles without editing them;
+  the only change to C's reaction page is the two-game navigation link.
+- Implemented 30-second rounds, randomly repositioned 56px targets kept within
+  the arena, hits/misses, accuracy, average target-hit time, restart, deadline
+  enforcement and hidden-page/navigation cancellation. Supports primary pointer,
+  touch and native keyboard activation with duplicate-event/repeat prevention.
+- Practice results remain local to this page; no database, save route, leaderboard
+  or reaction-score API contract was changed. Keyboard practice is described as
+  an alternative input rather than a comparable ranked aim mode.
+- Verification: syntax checks pass; npm test passes 20 tests plus C's existing
+  game suite. New tests cover scoring, timer boundaries/cancellation/restart,
+  simulated input wiring and HTTP assets. Owned preview server was stopped.
+  Browser host unavailable; visual/mobile and deployed cases A01-A08 stay pending
+  in TESTING.md. No production deployment claimed.
+- Handoffs: C review the small navigation addition and page consistency; B keep
+  future aim persistence separate from reaction scores. A publish this branch for
+  review/deployment and continue account integration once B's contract is ready.
+
 ### 2026-12-10 — Phone layout and false-start retry confirmed
 
 - Member/branch: A, member-a/deployment. User confirmed the phone game counts

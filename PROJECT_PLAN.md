@@ -22,11 +22,17 @@ direct message to teammates.
 
 | Segment | Claimed by | Current task | Status | Next handoff |
 | --- | --- | --- | --- | --- |
-| A | Repository owner `DNPatel620` (name pending) | Integration merged in PR #2; database proposal response supplied | Local tests pass; user confirms stable production, phone server score, false-start retry and no horizontal scrolling; deployed invalid/keyboard checks pending | Finish deployed checks; B acknowledge docs/SEGMENT_A_HANDOFF.md before account integration |
+| A | Repository owner `DNPatel620` (name pending) | User-requested Aim Trainer built on member-a/deployment; database proposal response supplied | Reaction phone checks reported; Aim Trainer local tests pass, browser/deployed checks pending | Review/deploy Aim Trainer; finish reaction gate; B acknowledge data/session contract before accounts |
 | B | `ps-Gio1117` | Preview router and database/session proposal supplied on member-b/leaderboards | Router integrated locally; persistence pending deployed gate and contract | Confirm A's requested query/session signatures; own migrations and data modules |
 | C | Claimed on `member-c/game`; name/handle pending | Game integrated with real preview route on A branch | Local logic/HTTP checks pass; browser/deployed checks pending | Review integration; verify phone/laptop/keyboard; obtain statistics approval |
 
 ### Coordination rules
+
+On December 10, the repository owner explicitly requested starting the Aim Trainer
+extension now, ahead of the original extension gate. A owns this addition on
+`member-a/deployment`: separate Aim Trainer files and a navigation link only.
+It is guest practice with separate scoring; account/database milestones remain
+outstanding. C retains ownership of the original reaction game and shared styles.
 
 Production URL: https://brain-challenge-dnpatel620.vercel.app/. Deployment and
 front-end-to-server connection are verified by the user. Node.js 22.23.5 and npm

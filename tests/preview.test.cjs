@@ -65,7 +65,7 @@ test('preview rejects wrong and missing content type', async () => {
 });
 
 test('game, assets, health and API fallback coexist', async () => {
-  for (const url of ['/', '/css/styles.css', '/js/game.js', '/deployment.html']) {
+  for (const url of ['/', '/css/styles.css', '/js/game.js', '/deployment.html', '/aim-trainer.html', '/css/aim-trainer.css', '/js/aim-trainer.js', '/js/aim-round.mjs']) {
     const response = await fetch(base + url);
     assert.equal(response.status, 200, url);
     if (url === '/') assert.match(await response.text(), /id="play-area"/);
