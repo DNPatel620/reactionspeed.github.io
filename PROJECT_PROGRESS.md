@@ -15,7 +15,7 @@ evidence, outstanding work, and handoffs here. Do not mark planned work complete
 | Member | Owner | Work and next handoff | Status / blocker |
 | --- | --- | --- | --- |
 | A | `DNPatel620` | Express and deployment foundation; hand off deployment and database requirements | A's `member-a/deployment` branch reports local and production connection messages verified; other manual checks pending |
-| B | `ps-Gio1117` | Preview validation and database/session planning on `member-b/leaderboards` | Planned; database choice and interface agreements pending |
+| B | `ps-Gio1117` | Preview validation and database/session planning on `member-b/leaderboards` | In progress: proposal prepared; deployed health evidence and interface agreements pending |
 | C | Claimed on `member-c/game` (name and handle pending) | Practice game and completed-test payload ready for B's review on C's branch | Branch reports logic checks passed; real API integration, deployed checks and statistics approval pending |
 
 The plan requires deployed verification of each stage before the next stage is
@@ -59,6 +59,28 @@ B will provide A the database and session proposal and C the agreed preview,
 save and history interfaces. Freeze contracts together before implementation.
 
 ## Updates
+
+### 2026-12-10 — Member B interface proposal
+
+- Member/branch: B (`ps-Gio1117`), `member-b/leaderboards`. Fetched GitHub;
+  main and teammate branches had no newer commits than the previously reviewed
+  `96d29f0`, `6f0b058` and `c614d98`, respectively.
+- Completed `MEMBER_B_PROPOSAL.md`: proposed preview integer validation and
+  median response matching C's game, a no-card Neon PostgreSQL candidate, data
+  model and connection/session handoff for A, and result interfaces for C.
+  Provider and interfaces remain proposals, not team agreements or code.
+- Evidence: Neon's cited page says its free plan needs no card and supports
+  connection pooling. No account or database was created. A's branch reports a
+  successful production connection message, but its direct health test remains
+  pending. Attempts to open the deployed health route through the web tool and
+  PowerShell failed to connect, so this session did not verify the deployment.
+- Blocker: the plan requires the deployed foundation gate before implementing
+  the server route. Ask A for the actual `/api/health` result and deployment
+  evidence; obtain browser console errors and Vercel logs if it fails. A and C
+  should review the proposal. No route, database or leaderboard was implemented
+  or tested in this task.
+- Next: after the gate, build B's preview validation and request A's router mount;
+  integrate with C, verify deployed valid/invalid cases, then advance to storage.
 
 ### 2026-12-07 — Member B branch created
 
