@@ -114,6 +114,17 @@ are required; this runs during active tasks and cannot promise to see future pus
 
 ## Updates
 
+### 2026-12-10 — New phone attempt received server score
+
+- Member/branch: A, member-a/deployment. Following the phone checks, user reported
+  a new attempt displaying “289 ms median across 5 trials. Practice results are
+  not saved.” Recorded as G05 in TESTING.md, separately from the earlier 264 ms.
+- This confirms a server response for the new phone attempt. The no-save message
+  is expected in guest practice; persistence/accounts are not implemented yet.
+- Local/server median comparison, phone layout and deliberate false-start retry
+  remain unconfirmed. Deployed invalid-input checks and B's database/session
+  acknowledgment are still outstanding. No new code or runtime checks performed.
+
 ### 2026-12-10 — Phone median reported
 
 - Member/branch: A, member-a/deployment. User reported a phone median of 264 ms.

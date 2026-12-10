@@ -43,6 +43,7 @@ stable production alias serves the same version. PR #2 is merged on main at
 | G02 | False-start display | Inspect counter after playthrough | Recorded false starts are visible | Screenshot shows count 1; triggering/retry behavior was not directly observed |
 | G03 | Stable production address | Open https://brain-challenge-dnpatel620.vercel.app/ and check the game | Game works at the stable production URL | Passed by user report Dec 10: user checked this exact URL and confirmed it works there too; no new timing fixture or Network details supplied |
 | G04 | Phone playthrough | Play five trials on a phone and inspect the median | Completed game displays a median | User reported 264 ms median on phone Dec 10; matching server score, exact device/viewport, layout and false-start retry not yet confirmed |
+| G05 | Phone server validation on a new attempt | Complete another five-trial phone test and read the server response | Server displays a median and explains guest results are not saved | User reported Dec 10: “289 ms median across 5 trials. Practice results are not saved.” This is a separate attempt from G04; local median comparison, layout and false-start retry remain unconfirmed |
 
 Network response details, deployed invalid inputs and 375px phone layout remain
 pending. Stable production address confirmed separately in G03. The screenshot is at browser zoom
