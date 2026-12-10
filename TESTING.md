@@ -41,9 +41,10 @@ stable production alias serves the same version. PR #2 is merged on main at
 | --- | --- | --- | --- | --- |
 | G01 | Completed game and preview response | Open deployed game and complete five valid trials | Local and server median agree across five trials | Passed in screenshot: times 1011, 224, 354, 291 and 262 ms; median 291 ms; visible server response confirms 291 ms across 5 trials |
 | G02 | False-start display | Inspect counter after playthrough | Recorded false starts are visible | Screenshot shows count 1; triggering/retry behavior was not directly observed |
+| G03 | Stable production address | Open https://brain-challenge-dnpatel620.vercel.app/ and check the game | Game works at the stable production URL | Passed by user report Dec 10: user checked this exact URL and confirmed it works there too; no new timing fixture or Network details supplied |
 
-Network response details, deployed invalid inputs, 375px phone layout and stable
-production-alias verification remain pending. The screenshot is at browser zoom
+Network response details, deployed invalid inputs and 375px phone layout remain
+pending. Stable production address confirmed separately in G03. The screenshot is at browser zoom
 70%; it is not evidence of a phone viewport test.
 
 | ID | Item | Steps | Expected | Actual |

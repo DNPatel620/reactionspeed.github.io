@@ -114,6 +114,17 @@ are required; this runs during active tasks and cannot promise to see future pus
 
 ## Updates
 
+### 2026-12-10 — Stable production address confirmed
+
+- Member/branch: A, member-a/deployment. User checked
+  https://brain-challenge-dnpatel620.vercel.app/ and confirmed the game works
+  there too, following the earlier deployment-specific screenshot.
+- Recorded G03 in TESTING.md as user-reported manual evidence. No new timings,
+  Network status/body, invalid-input or phone checks were supplied.
+- Stable alias is no longer a blocker. Remaining deployed gate: invalid-input
+  responses and phone/keyboard behavior. B's data/session agreement is still
+  needed before accounts. Fetched teammate branches; no new updates found.
+
 ### 2026-12-10 — PR 2 merged and deployed game playthrough observed
 
 - A branch synchronized with main at `08459d3`, confirming PR #2 merged the
