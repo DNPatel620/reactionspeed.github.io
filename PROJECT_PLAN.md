@@ -6,12 +6,12 @@ Three members each own an advanced feature and the interface and server work
 needed to demonstrate it. Working name: Brain Challenge.
 
 Segment A is claimed by the repository owner (`DNPatel620`); add the member's
-preferred name when supplied. Segment B is claimed by `ps-Gio1117`.
-Segment C is claimed by the current collaborator (preferred name and GitHub handle
-pending). The supplied
+preferred name when supplied. Segment B is claimed by `ps-Gio1117`; C is claimed
+on `member-c/game` (name and handle pending). The supplied
 assignment requires three advanced features for three members.
-User accounts and database are explicitly listed; ask the instructor to approve
-statistics and progress tracking as the third feature before building it for credit.
+User accounts and database are explicitly listed. The Member C user confirmed
+instructor approval of statistics and progress tracking on December 10, 2026.
+Verify the practice-game/server-route gate before starting that advanced feature.
 
 ## Team status and handoffs
 
@@ -23,9 +23,9 @@ direct message to teammates.
 
 | Segment | Claimed by | Current task | Status | Next handoff |
 | --- | --- | --- | --- | --- |
-| A | Repository owner `DNPatel620` (name pending) | Express and deployment foundation on `member-a/deployment` | Foundation files prepared; runtime and deployed checks blocked by missing Node.js/npm and pending Vercel connection | Follow README to run and deploy; record checks in TESTING.md before moving to accounts |
-| B | `ps-Gio1117` | Choose database and define migrations plus connection interface | Planned; claim recorded on `main`; database choice and deployed foundation pending | Share user/session schema and query interface with A; result queries and completed-test contract with C |
-| C | Current collaborator (name and GitHub handle pending) | Practice game and shared layout on `member-c/game`; see `docs/SEGMENT_C.md` | Ready for review: implemented with deterministic logic checks passing; user authorized starting before deployment gate. Browser/deployed checks pending; statistics approval pending | A: provide deployed URL and foundation checks. B: implement preview endpoint and review payload. Team: confirm instructor approval. |
+| A | Repository owner `DNPatel620` (name pending) | Express and deployment foundation on `member-a/deployment` | Branch reports local and production connection messages verified; remaining manual checks pending | Review B's database/session proposal and mount agreed preview router |
+| B | `ps-Gio1117` | Preview validation and database/session interface planning on `member-b/leaderboards` | In progress: preview router prepared; local HTTP and deployed integration checks pending | A mount `routes/results.js` before API 404; C review and connect the preview contract; confirm database and session proposal |
+| C | Current collaborator on `member-c/game` (name and handle pending) | Preview compatibility and game recovery refinements; next: approved statistics after integration gate | Ready for review: C/B handler checks pass; health HTTP 200, production preview HTTP 404 on Dec 10. Instructor approval confirmed by user | A mount B's router and deploy combined game; verify phone/laptop and valid/invalid requests. B supply authenticated history/statistics query interface |
 
 ### Coordination rules
 
@@ -122,7 +122,7 @@ Result: median 252 ms     [Save result] [Play again]
 | --- | --- | --- | --- |
 | A | User accounts | Registration and login UI, bcrypt hashing, database-backed sessions, authentication middleware, logout, deployment wiring | `server.js`, `routes/auth.js`, `middleware/auth.js`, `public/account.html`, `public/js/account.js`, `public/css/account.css`, `vercel.json` |
 | B | Database | Schema and migrations, result validation and saving, history queries, daily and weekly leaderboard route and screen | `db/`, `routes/results.js`, `routes/leaderboard.js`, `public/leaderboard.html`, `public/js/leaderboard.js`, `public/css/leaderboard.css` |
-| C | Statistics pending approval | Reaction game and shared interface, progress calculations and route, history and trend screen, accessible input and mobile layout | `public/index.html`, `public/js/game.js`, `public/js/progress.js`, `public/progress.html`, `public/css/styles.css`, `routes/stats.js` |
+| C | Statistics (instructor approval confirmed by user Dec 10) | Reaction game and shared interface, progress calculations and route, history and trend screen, accessible input and mobile layout | `public/index.html`, `public/js/game.js`, `public/js/progress.js`, `public/progress.html`, `public/css/styles.css`, `routes/stats.js` |
 
 Each person writes code, performs deployed manual tests, reviews another person's
 work, speaks in the demo, and writes their own report. Documentation is shared
@@ -270,8 +270,8 @@ text; shared screenshots and diagrams are allowed.
 ## Decisions before implementation
 
 1. Replace Member A, B, and C with names and agree on the ownership table.
-2. Ask the instructor to approve statistics and progress tracking as feature three;
-   if declined, agree on an approved replacement before implementing that work.
+2. Statistics and progress tracking approval was confirmed by the Member C user
+   on December 10. Next verify the practice-game gate and agree B's query interface.
 3. Choose the app name, verify a no-card database option, and assign ownership of
    the Vercel project and database account. Add all teammates as repo collaborators.
 4. Confirm the Canvas deadline and freeze the API contract as a team.

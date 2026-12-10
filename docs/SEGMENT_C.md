@@ -1,5 +1,28 @@
 # Segment C: game and interface handoff
 
+## December 10 update (current status)
+
+Merged B's published branch through `5fa4fea`; its preview router is present
+unchanged. C reviewed and accepts the proposed integer preview contract. Tests
+now exercise B's actual handler through simulated transport. They passed, including
+boundary values, mismatch errors, page-navigation cancellation and interrupted
+verification recovery. No real Express integration or browser checks are claimed.
+
+The user confirmed instructor approval of statistics/progress tracking on
+December 10. Earlier approval-pending references below describe the December 3
+design stage; approval is no longer a blocker. Statistics implementation still
+follows the deployed practice-game gate and B's authenticated query handoff.
+
+Direct HTTP evidence on December 10: production health 200 with status ok;
+valid preview POST 404 NOT_FOUND. A must mount B's exported `router` at `/api`
+before the API 404 handler and deploy the combined game/route after review.
+No `server.js`, package or schema changes were made by C. Browser tools report
+unavailable access host, so phone/laptop checks remain pending in TESTING.md.
+
+The game now offers retry on server score mismatch. Page exit cancels an active
+trial and restores an interrupted verification as retryable when the cached page
+returns, retaining earlier trial times and completed payloads.
+
 Owner: current collaborator; preferred name and GitHub handle pending.
 Branch: `member-c/game`. Prepared December 3, 2026.
 Status: practice game implemented and ready for review. Deterministic logic checks

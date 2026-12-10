@@ -15,8 +15,9 @@ games by day of the week.
   and a log of every test played, then 1v1 contests and daily game rotations.
 - Three members require three advanced features. Proposed ownership: Member A
   owns user accounts, Member B owns database persistence, and Member C owns
-  statistics and progress tracking. Statistics requires instructor approval as
-  the third advanced feature; do not assume approval or substitute extra games.
+  statistics and progress tracking. The Member C user confirmed instructor
+  approval of statistics and progress tracking on December 10, 2026. The deployed
+  integration gates still apply; do not substitute extra games.
 - Follow `PROJECT_PLAN.md` for scope, interfaces, ownership, milestones, and
   acceptance criteria. Segment A is claimed by the repository owner (`DNPatel620`);
   B is claimed by `ps-Gio1117`; C is claimed by the current collaborator (name pending).

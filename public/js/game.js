@@ -109,10 +109,10 @@ async function verifyPreview() {
       throw new Error('The server returned an unexpected result. Please retry verification.');
     }
     if (current !== generation) return;
-    $('server-status').textContent = `Server response: ${data.scoreMs} ms median across ${data.trialCount} trials. Practice results are not saved.`;
     if (data.scoreMs !== [...trials].sort((a, b) => a - b)[2]) {
-      $('server-status').textContent += ' This differs from the local median; please report the discrepancy.';
+      throw new Error('The server score differs from your local median. Your result is retained; retry verification or report the discrepancy.');
     }
+    $('server-status').textContent = `Server response: ${data.scoreMs} ms median across ${data.trialCount} trials. Practice results are not saved.`;
   } catch (error) {
     if (current !== generation) return;
     $('server-status').textContent = controller.signal.aborted
@@ -178,6 +178,20 @@ document.addEventListener('visibilitychange', () => {
     show('cancelled', 'Take your time.', 'Activate to retry this trial', 'The active trial was cancelled when you left the tab. Previous valid times are kept.', '↻');
   }
 });
-window.addEventListener('pagehide', () => { clearTrial(); request?.abort(); });
+window.addEventListener('pagehide', () => {
+  // A page may return from the browser's back/forward cache without reloading.
+  clearTrial();
+  keyHeld = false;
+  pointerHeld = false;
+  if (state === 'waiting' || state === 'signal') {
+    show('cancelled', 'Take your time.', 'Activate to retry this trial', 'The active trial was cancelled when you left the page. Previous valid times are kept.', '↻');
+  }
+  if (request) {
+    request.abort();
+    request = null;
+    $('server-status').textContent = 'Verification was interrupted when you left the page. Your completed test is still here; retry verification.';
+    $('retry-preview').hidden = false;
+  }
+});
 $('restart').addEventListener('click', restart);
 $('retry-preview').addEventListener('click', () => { void verifyPreview(); });

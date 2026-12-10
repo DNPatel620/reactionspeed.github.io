@@ -5,7 +5,30 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const source = readFileSync(join(__dirname, '../public/js/game.js'), 'utf8');
 
-function setup(fetchImpl = async () => ({ ok: true, json: async () => ({ scoreMs: 250, trialCount: 5 }) })) {
+// Execute B's published handler unchanged; only Express registration/transport is
+// stubbed here. This checks C/B compatibility, not real HTTP or body parsing.
+let previewHandler;
+const routeModule = { exports: {} };
+vm.runInNewContext(readFileSync(join(__dirname, '../routes/results.js'), 'utf8'), {
+  module: routeModule,
+  require(name) {
+    assert.equal(name, 'express');
+    return { Router: () => ({ post(path, handler) {
+      assert.equal(path, '/tests/preview'); previewHandler = handler;
+    } }) };
+  },
+});
+async function actualPreview(url, options) {
+  assert.equal(url, '/api/tests/preview');
+  let status = 200;
+  let body;
+  previewHandler({ body: JSON.parse(options.body), get: () => options.headers['Content-Type'] }, {
+    status(value) { status = value; return this; }, json(value) { body = value; return this; },
+  });
+  return { ok: status === 200, status, json: async () => body };
+}
+
+function setup(fetchImpl = actualPreview) {
   const elements = new Map();
   const listeners = new Map();
   const timers = new Map();
@@ -27,7 +50,7 @@ function setup(fetchImpl = async () => ({ ok: true, json: async () => ({ scoreMs
     performance: { now: () => now }, AbortController, TypeError,
     setTimeout(fn, delay) { const id = ++nextId; timers.set(id, { fn, delay }); return id; },
     clearTimeout(id) { timers.delete(id); },
-    fetch: async (url, options) => { sent = { url, body: JSON.parse(options.body) }; return fetchImpl(); },
+    fetch: async (url, options) => { sent = { url, body: JSON.parse(options.body) }; return fetchImpl(url, options); },
   });
   vm.runInContext(source.replace('export function', 'function'), context);
   return {
@@ -94,6 +117,33 @@ async function run() {
   assert.equal(stale.payload(), null);
   assert.equal(stale.element('verification').hidden, true);
   assert.equal(stale.element('server-status').textContent, '');
-  console.log('PASS: five-trial scoring/payload, copy isolation, false starts, range, cancellation, repeated/mixed input, preview failure, stale response after restart.');
+
+  const navigation = setup(); navigation.activate(); navigation.emit('window', 'pagehide');
+  assert.equal(navigation.element('play-area').dataset.state, 'cancelled');
+  assert.equal(navigation.timers.size, 0);
+  navigation.activate(); navigation.signal(); navigation.advance(250); navigation.activate();
+  assert.equal(navigation.element('play-area').dataset.state, 'trial-result');
+
+  const mismatch = setup(async () => ({ ok: true, json: async () => ({ scoreMs: 300, trialCount: 5 }) }));
+  for (let i = 0; i < 5; i++) { mismatch.activate(); mismatch.signal(); mismatch.advance(250); mismatch.activate(); }
+  await new Promise(setImmediate);
+  assert.match(mismatch.element('server-status').textContent, /differs/);
+  assert.equal(mismatch.element('retry-preview').hidden, false);
+
+  let finishInterrupted;
+  const interrupted = setup(() => new Promise(resolve => { finishInterrupted = resolve; }));
+  for (let i = 0; i < 5; i++) { interrupted.activate(); interrupted.signal(); interrupted.advance(250); interrupted.activate(); }
+  interrupted.emit('window', 'pagehide');
+  assert.match(interrupted.element('server-status').textContent, /interrupted/);
+  assert.equal(interrupted.element('retry-preview').hidden, false);
+  finishInterrupted({ ok: true, json: async () => ({ scoreMs: 250, trialCount: 5 }) });
+  await new Promise(setImmediate);
+  assert.match(interrupted.element('server-status').textContent, /interrupted/);
+
+  const boundaries = setup();
+  for (const time of [100, 2000, 250, 250, 250]) { boundaries.activate(); boundaries.signal(); boundaries.advance(time); boundaries.activate(); }
+  await new Promise(setImmediate);
+  assert.match(boundaries.element('server-status').textContent, /Server response: 250 ms/);
+  console.log('PASS: C game against B preview handler, scoring/payload, copy isolation, false starts, range/boundaries, cancellation, repeated/mixed input, preview failure/mismatch, restart and navigation recovery.');
 }
 run().catch(error => { console.error(error); process.exitCode = 1; });

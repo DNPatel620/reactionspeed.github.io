@@ -2,14 +2,15 @@
 
 A three-person student project with short brain games, starting with reaction
 speed. The planned release includes accounts, saved test results, leaderboards,
-and personal statistics (third advanced feature pending instructor approval).
+and personal statistics (instructor approval confirmed by the Member C user on
+December 10, 2026).
 
 ## Team and current work
 
 - A: repository owner `DNPatel620` (name pending), accounts and deployment.
 - B: `ps-Gio1117`, database and leaderboards.
 - C: current collaborator (preferred name and GitHub handle pending), game interface
-  and statistics pending instructor approval.
+  and approved statistics/progress tracking.
 
 Read [PROJECT_PLAN.md](PROJECT_PLAN.md) for ownership, status, handoffs, and API
 contracts. Segment A's foundation was merged from `member-a/deployment`; its
@@ -32,8 +33,10 @@ npm start
 Open `http://localhost:3000` to play. Use the server connection button at
 `http://localhost:3000/deployment.html` to check the foundation. Run C's logic
 checks with `node tests/game.test.cjs`; browser/deployed checks remain pending.
-B's preview endpoint is not implemented yet, so completed games show a local
-result and a verification error until it is integrated. Development
+B's preview router is now included in `routes/results.js` but not mounted in
+`server.js` yet. Completed games show a local result and a verification error
+until A integrates it. C's tests execute B's actual handler with simulated
+transport; they do not test Express HTTP/body parsing. Development
 mode is `npm run dev`. `GET /api/health` should return `{"status":"ok"}`.
 No environment variables or database are needed for this foundation. The server
 uses `PORT` if supplied, otherwise 3000. Authentication is not implemented yet.
@@ -43,7 +46,10 @@ the first successful install; use `npm ci` once that lockfile exists.
 
 ## Deploy to Vercel
 
-Deployed URL: pending. A Vercel project has not been connected or verified.
+Deployed URL: https://brain-challenge-dnpatel620.vercel.app/.
+On December 10 C observed `/api/health` returning HTTP 200 with `{"status":"ok"}`;
+POST `/api/tests/preview` returned HTTP 404. The combined game/route is not yet
+deployed and verified. See `TESTING.md` for evidence and remaining checks.
 
 1. Import `DNPatel620/reactionspeed.github.io` in Vercel using the free plan.
 2. Keep the repository root as the project root and select or confirm Express
