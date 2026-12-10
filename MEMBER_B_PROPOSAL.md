@@ -77,8 +77,8 @@ pagination, duplicate submissions and cross-user access on the deployed site.
 
 ## Gate and next steps
 
-A's branch reports a successful production connection message, but its testing
-log still marks direct health-route and other checks pending. This session could
-not reach the deployment. Obtain actual health-route evidence, then have A mount
-the preview router and C confirm the contract. Record valid and invalid route
-results and phone/laptop game checks before advancing to persistent features.
+A's branch reports a successful production connection message. On December 10,
+Member B supplied a screenshot of `/api/health` displaying `{"status":"ok"}`;
+the HTTP status itself was not visible. B prepared `routes/results.js` for A to
+mount and C to review. Record valid and invalid route results and phone/laptop
+game checks on the deployed site before advancing to persistent features.

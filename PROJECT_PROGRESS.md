@@ -15,7 +15,7 @@ evidence, outstanding work, and handoffs here. Do not mark planned work complete
 | Member | Owner | Work and next handoff | Status / blocker |
 | --- | --- | --- | --- |
 | A | `DNPatel620` | Express and deployment foundation; hand off deployment and database requirements | A's `member-a/deployment` branch reports local and production connection messages verified; other manual checks pending |
-| B | `ps-Gio1117` | Preview validation and database/session planning on `member-b/leaderboards` | In progress: proposal prepared; deployed health evidence and interface agreements pending |
+| B | `ps-Gio1117` | Preview validation and database/session planning on `member-b/leaderboards` | In progress: router prepared; local HTTP and deployed integration checks pending |
 | C | Claimed on `member-c/game` (name and handle pending) | Practice game and completed-test payload ready for B's review on C's branch | Branch reports logic checks passed; real API integration, deployed checks and statistics approval pending |
 
 The plan requires deployed verification of each stage before the next stage is
@@ -59,6 +59,26 @@ B will provide A the database and session proposal and C the agreed preview,
 save and history interfaces. Freeze contracts together before implementation.
 
 ## Updates
+
+### 2026-12-10 — Health response and preview router
+
+- Member/branch: B (`ps-Gio1117`), `member-b/leaderboards`. Fetched origin;
+  no newer teammate or main commits were reported.
+- Member B's browser screenshot shows the production `/api/health` body
+  `{"status":"ok"}`. The status code was not visible. Recorded the observed
+  body in `TESTING.md`; other deployed cases remain pending.
+- Prepared `routes/results.js` with five-trial validation, median calculation,
+  JSON content-type handling and the proposed preview response. No shared server
+  or dependencies were modified: A owns router mounting. Database and session
+  choices remain proposals, and the route does not save results.
+- Verification: 14 isolated assertions passed using a stubbed Express router in
+  the available JavaScript runtime, covering the example median, invalid inputs,
+  unchanged trial order, content type and handler responses. Node/npm were not
+  found on the shell PATH; no real Express HTTP or body-parser tests were run.
+- Next handoff: A mount the exported `router` at `/api` before the API 404;
+  C review the integer payload and connect the game. Test valid, malformed,
+  empty, oversized and wrong-content-type requests, then verify the integrated
+  deployed game on phone and laptop before implementing persistence.
 
 ### 2026-12-10 — Member B interface proposal
 

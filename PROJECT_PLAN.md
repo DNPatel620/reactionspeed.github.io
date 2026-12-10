@@ -23,7 +23,7 @@ direct message to teammates.
 | Segment | Claimed by | Current task | Status | Next handoff |
 | --- | --- | --- | --- | --- |
 | A | Repository owner `DNPatel620` (name pending) | Express and deployment foundation on `member-a/deployment` | Branch reports local and production connection messages verified; remaining manual checks pending | Review B's database/session proposal and mount agreed preview router |
-| B | `ps-Gio1117` | Preview validation and database/session interface planning on `member-b/leaderboards` | In progress: proposal prepared; direct deployed health check and team agreements pending | A and C review `MEMBER_B_PROPOSAL.md`; A verifies health and mounts the preview router after the gate |
+| B | `ps-Gio1117` | Preview validation and database/session interface planning on `member-b/leaderboards` | In progress: preview router prepared; local HTTP and deployed integration checks pending | A mount `routes/results.js` before API 404; C review and connect the preview contract; confirm database and session proposal |
 | C | Claimed on `member-c/game` (name and handle pending) | Practice game and shared layout on `member-c/game` | Branch reports implementation and logic checks; real API integration and deployed checks pending | Confirm completed-test payload with B; obtain third-feature approval |
 
 ### Coordination rules
