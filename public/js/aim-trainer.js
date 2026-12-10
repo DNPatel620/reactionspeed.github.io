@@ -5,6 +5,7 @@ const round = new AimRound();
 const arena = $('aim-arena');
 const target = $('aim-target');
 const start = $('aim-start');
+const restart = $('aim-restart');
 let ticker = null;
 
 function renderStats() {
@@ -24,10 +25,16 @@ function moveTarget() {
   target.style.top = `${padding + Math.random() * height}px`;
 }
 
+function centerTarget() {
+  target.style.left = `${Math.max(8, (arena.clientWidth - target.offsetWidth) / 2)}px`;
+  target.style.top = `${Math.max(8, (arena.clientHeight - target.offsetHeight) / 2)}px`;
+}
+
 function finish(cancelled = false) {
   clearInterval(ticker);
   ticker = null;
   target.hidden = true;
+  restart.hidden = true;
   $('aim-overlay').hidden = false;
   $('aim-round-label').textContent = cancelled ? 'Round cancelled' : 'Round complete';
   $('aim-title').textContent = cancelled ? 'Ready for a fresh start?' : 'Time. Nice focus.';
@@ -48,23 +55,38 @@ function tick() {
   $('aim-time').textContent = `${(round.remaining(performance.now()) / 1000).toFixed(1)} s`;
 }
 
-start.addEventListener('click', () => {
+function armRound() {
   clearInterval(ticker);
-  round.start(performance.now());
+  ticker = null;
+  round.arm();
   $('aim-overlay').hidden = true;
   target.hidden = false;
-  $('aim-round-label').textContent = 'Round in progress';
-  $('aim-summary').textContent = 'Live results · keep going';
-  $('aim-status').textContent = 'Hit the target. Shots outside the circle count as misses.';
-  start.textContent = 'Restart round';
-  moveTarget();
+  restart.hidden = false;
+  $('aim-round-label').textContent = 'Hit the center target to begin';
+  $('aim-summary').textContent = 'Ready · clock has not started';
+  $('aim-status').textContent = 'Hit the center target to start the 30-second timer. This starter target is not scored.';
+  $('aim-time').textContent = '30.0 s';
+  target.setAttribute('aria-label', 'Start timer: hit center target');
+  centerTarget();
   renderStats();
-  tick();
-  ticker = setInterval(tick, 100);
   target.focus({ preventScroll: true });
-});
+}
+start.addEventListener('click', armRound);
+restart.addEventListener('click', armRound);
 
 function shoot(hit) {
+  if (round.state === 'armed') {
+    if (!hit) return;
+    round.start(performance.now());
+    target.setAttribute('aria-label', 'Hit target');
+    $('aim-round-label').textContent = 'Round in progress';
+    $('aim-summary').textContent = 'Live results · keep going';
+    $('aim-status').textContent = 'Clock started. Hit targets; shots outside the circle count as misses.';
+    moveTarget();
+    tick();
+    ticker = setInterval(tick, 100);
+    return;
+  }
   if (!round.shoot(hit, performance.now())) {
     if (round.state === 'complete' && ticker !== null) finish();
     return;
@@ -74,7 +96,7 @@ function shoot(hit) {
 }
 
 arena.addEventListener('pointerdown', (event) => {
-  if (!event.isPrimary || event.button !== 0 || round.state !== 'playing') return;
+  if (!event.isPrimary || event.button !== 0 || !['armed', 'playing'].includes(round.state)) return;
   // Pointer input is counted here only; the synthesized click is ignored below.
   shoot(event.target.closest('#aim-target') === target);
 });
@@ -88,9 +110,10 @@ target.addEventListener('keydown', (event) => {
 
 window.addEventListener('resize', () => {
   if (round.state === 'playing') moveTarget();
+  else if (round.state === 'armed') centerTarget();
 });
 function cancelRound() {
-  if (round.state !== 'playing') return;
+  if (!['armed', 'playing'].includes(round.state)) return;
   round.cancel();
   finish(true);
 }

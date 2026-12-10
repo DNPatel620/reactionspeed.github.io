@@ -18,7 +18,9 @@ play, server response and false-start retry. Remaining checks are in TESTING.md.
 The deployment check remains at `/deployment.html`.
 
 The new Aim Trainer is at `/aim-trainer.html`, linked from the reaction page.
-Play a 30-second round: each hit moves the target, and shots outside it count as
+Press Start round in the play area, then hit the centered starter target to
+begin the 30-second clock. The starter is unscored; preparation time and misses
+before it do not affect results. Each subsequent hit moves the target, and shots outside it count as
 misses. Results show hits, misses, accuracy and mean time to hit each target.
 Leaving the page cancels the round; restart resets all scores. Mouse, touch and
 keyboard practice are supported. Aim Trainer is local guest practice without a

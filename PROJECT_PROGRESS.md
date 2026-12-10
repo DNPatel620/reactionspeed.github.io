@@ -114,6 +114,24 @@ are required; this runs during active tasks and cannot promise to see future pus
 
 ## Updates
 
+### 2026-12-10 — Aim Trainer starts timing from a centered target
+
+- A, member-a/deployment. At user request moved Start round into the center
+  overlay. Pressing it arms an untimed centered target; hitting that target
+  begins the full 30 seconds and moves to the first scored target.
+- The starter is unscored to exclude setup delay from accuracy and average time.
+  Before starting, blank clicks are ignored. Restart re-arms, resize preserves
+  the centered starter and leaving the page cancels either armed or active play.
+- Added an explicit armed state and updated instructions/accessible target label.
+  Preserved existing pointer deduplication and keyboard activation behavior.
+- Verification: syntax and 22 Node tests plus C's game suite pass, including
+  a simulated 60-second wait before starter activation, setup misses, first
+  timed hit, deadline, restart, resize and cancellation. Browser/deployed check
+  for this changed flow remains pending in TESTING.md.
+- Fetched GitHub before editing; no new teammate updates. No database, account
+  or reaction-game changes. Next: review/deploy the new start flow and test it
+  with mouse, touch and keyboard.
+
 ### 2026-12-10 — Aim Trainer deployed and completed round verified
 
 - Member/branch: A, member-a/deployment. Fetched and fast-forwarded to main's

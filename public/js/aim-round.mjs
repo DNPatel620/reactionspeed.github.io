@@ -7,15 +7,22 @@ export class AimRound {
     this.misses = 0;
     this.hitTimes = [];
   }
-  start(now) {
-    this.state = 'playing';
-    this.startedAt = now;
-    this.targetAt = now;
+  arm() {
+    this.state = 'armed';
+    this.startedAt = null;
+    this.targetAt = null;
     this.hits = 0;
     this.misses = 0;
     this.hitTimes = [];
   }
+  start(now) {
+    this.arm();
+    this.state = 'playing';
+    this.startedAt = now;
+    this.targetAt = now;
+  }
   remaining(now) {
+    if (this.state === 'armed') return this.durationMs;
     return this.state === 'playing' ? Math.max(0, this.durationMs - (now - this.startedAt)) : 0;
   }
   tick(now) {
@@ -32,7 +39,7 @@ export class AimRound {
     return true;
   }
   cancel() {
-    if (this.state === 'playing') this.state = 'cancelled';
+    if (this.state === 'playing' || this.state === 'armed') this.state = 'cancelled';
   }
   summary() {
     const shots = this.hits + this.misses;
