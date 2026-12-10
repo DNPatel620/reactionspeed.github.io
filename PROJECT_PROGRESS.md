@@ -114,6 +114,18 @@ are required; this runs during active tasks and cannot promise to see future pus
 
 ## Updates
 
+### 2026-12-10 — Phone layout and false-start retry confirmed
+
+- Member/branch: A, member-a/deployment. User confirmed the phone game counts
+  false starts, permits retries and requires no sideways scrolling for controls.
+  Recorded G06/G07 in TESTING.md as user-reported manual evidence.
+- Together with the phone server response recorded in G05, these complete the
+  requested basic phone play/server/layout/false-start checks. Exact device,
+  browser and viewport were not supplied; no other accessibility checks claimed.
+- Next shared gate work: deployed invalid-input responses and remaining manual
+  keyboard/input cases. A still needs B's database/session agreement before
+  integrating accounts. No application code or new runtime tests in this update.
+
 ### 2026-12-10 — New phone attempt received server score
 
 - Member/branch: A, member-a/deployment. Following the phone checks, user reported
