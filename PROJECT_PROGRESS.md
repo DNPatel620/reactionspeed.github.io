@@ -114,6 +114,96 @@ are required; this runs during active tasks and cannot promise to see future pus
 
 ## Updates
 
+### 2026-12-10 — Aim Trainer extension implemented at user request
+
+- Member/branch: A, member-a/deployment. User explicitly requested starting Aim
+  Trainer now despite the original extension gate; recorded this scope change
+  in PROJECT_PLAN.md. No new GitHub changes were found before implementation.
+- Added public/aim-trainer.html, page-specific CSS, aim-trainer.js and the separate
+  aim-round.mjs timing/scoring model. Reused shared styles without editing them;
+  the only change to C's reaction page is the two-game navigation link.
+- Implemented 30-second rounds, randomly repositioned 56px targets kept within
+  the arena, hits/misses, accuracy, average target-hit time, restart, deadline
+  enforcement and hidden-page/navigation cancellation. Supports primary pointer,
+  touch and native keyboard activation with duplicate-event/repeat prevention.
+- Practice results remain local to this page; no database, save route, leaderboard
+  or reaction-score API contract was changed. Keyboard practice is described as
+  an alternative input rather than a comparable ranked aim mode.
+- Verification: syntax checks pass; npm test passes 20 tests plus C's existing
+  game suite. New tests cover scoring, timer boundaries/cancellation/restart,
+  simulated input wiring and HTTP assets. Owned preview server was stopped.
+  Browser host unavailable; visual/mobile and deployed cases A01-A08 stay pending
+  in TESTING.md. No production deployment claimed.
+- Handoffs: C review the small navigation addition and page consistency; B keep
+  future aim persistence separate from reaction scores. A publish this branch for
+  review/deployment and continue account integration once B's contract is ready.
+
+### 2026-12-10 — Phone layout and false-start retry confirmed
+
+- Member/branch: A, member-a/deployment. User confirmed the phone game counts
+  false starts, permits retries and requires no sideways scrolling for controls.
+  Recorded G06/G07 in TESTING.md as user-reported manual evidence.
+- Together with the phone server response recorded in G05, these complete the
+  requested basic phone play/server/layout/false-start checks. Exact device,
+  browser and viewport were not supplied; no other accessibility checks claimed.
+- Next shared gate work: deployed invalid-input responses and remaining manual
+  keyboard/input cases. A still needs B's database/session agreement before
+  integrating accounts. No application code or new runtime tests in this update.
+
+### 2026-12-10 — New phone attempt received server score
+
+- Member/branch: A, member-a/deployment. Following the phone checks, user reported
+  a new attempt displaying “289 ms median across 5 trials. Practice results are
+  not saved.” Recorded as G05 in TESTING.md, separately from the earlier 264 ms.
+- This confirms a server response for the new phone attempt. The no-save message
+  is expected in guest practice; persistence/accounts are not implemented yet.
+- Local/server median comparison, phone layout and deliberate false-start retry
+  remain unconfirmed. Deployed invalid-input checks and B's database/session
+  acknowledgment are still outstanding. No new code or runtime checks performed.
+
+### 2026-12-10 — Phone median reported
+
+- Member/branch: A, member-a/deployment. User reported a phone median of 264 ms.
+  Recorded the observed scope in TESTING.md as G04.
+- Phone gameplay produced a result; matching server response, usable layout/no
+  sideways scrolling and intentional false-start/retry remain unconfirmed.
+- No new application checks run for this documentation-only update. The full
+  deployed validation/mobile gate remains pending; B's database/session contract
+  acknowledgment is still needed for account integration.
+
+### 2026-12-10 — Stable production address confirmed
+
+- Member/branch: A, member-a/deployment. User checked
+  https://brain-challenge-dnpatel620.vercel.app/ and confirmed the game works
+  there too, following the earlier deployment-specific screenshot.
+- Recorded G03 in TESTING.md as user-reported manual evidence. No new timings,
+  Network status/body, invalid-input or phone checks were supplied.
+- Stable alias is no longer a blocker. Remaining deployed gate: invalid-input
+  responses and phone/keyboard behavior. B's data/session agreement is still
+  needed before accounts. Fetched teammate branches; no new updates found.
+
+### 2026-12-10 — PR 2 merged and deployed game playthrough observed
+
+- A branch synchronized with main at `08459d3`, confirming PR #2 merged the
+  game/router integration and shared progress records.
+- User supplied a deployed-game screenshot: trials 1011, 224, 354, 291 and
+  262 ms; local median 291 ms and visible server response 291 ms across five
+  trials. Counter shows one false start. Recorded actual scope as G01/G02 in
+  TESTING.md. The screenshot shows a deployment-specific URL, not the stable alias.
+- Happy-path deployed integration is verified for the shown deployment. Invalid
+  requests, browser Network status/body, phone layout and stable alias remain
+  pending; the full release gate is not yet complete.
+- Reviewed newer C branch `01b6425`: C confirms B's preview contract and reports
+  improved navigation recovery and game/real-handler simulation checks. C also
+  reports user confirmation of instructor approval for statistics. This is
+  teammate-reported approval; C's newer implementation was not merged here.
+- C's earlier report that production preview returned 404 predates this new
+  successful screenshot; stable production alias still needs an explicit check.
+- Next A/team: finish deployed invalid-input and phone checks; B acknowledge the
+  data/session handoff; review C's newer recovery changes. Accounts follow the
+  gate and B's database implementation. No new application tests run for this
+  documentation-only update.
+
 ### 2026-12-10 — Member A completed preview integration and proposal review
 
 - Member/branch: A, `member-a/deployment`. Fetched GitHub and reviewed B's new

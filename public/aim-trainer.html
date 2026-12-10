@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A 30-second aim challenge. Hit moving targets and practice speed with accuracy.">
+  <title>Aim Trainer · Brain Challenge</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/aim-trainer.css">
+  <script type="module" src="/js/aim-trainer.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to game</a>
+  <header class="site-header">
+    <a class="brand" href="/">Brain<span>Challenge</span></a>
+    <nav class="site-nav" aria-label="Main"><a href="/">Reaction speed</a><a href="/aim-trainer.html" aria-current="page">Aim Trainer</a></nav>
+    <span class="practice-label">Guest practice</span>
+  </header>
+  <main id="main" class="page">
+    <div class="intro">
+      <p class="eyebrow">Find your target. Find your rhythm.</p>
+      <h1>How sharp is your aim?</h1>
+      <p>Hit the target. It moves after every hit. You have 30 seconds to balance speed and accuracy.</p>
+    </div>
+    <div class="game-layout">
+      <section aria-label="Aim challenge">
+        <div class="game-meta"><span id="aim-round-label">Ready to play</span><span>Time left <strong id="aim-time">30.0 s</strong></span></div>
+        <div id="aim-arena" class="aim-arena" aria-label="Target practice area">
+          <div id="aim-overlay" class="aim-overlay"><span class="aim-crosshair" aria-hidden="true">+</span><h2 id="aim-title">Make every shot count.</h2><p id="aim-hint">Press Start round, then click or tap the circles.</p></div>
+          <button id="aim-target" class="aim-target" type="button" aria-label="Hit target" hidden><span aria-hidden="true"></span></button>
+        </div>
+        <p id="aim-status" class="status" role="status" aria-live="polite">The clock starts when you press Start round. A click outside the target counts as a miss.</p>
+        <div class="game-actions"><span>30 seconds. One target at a time.</span><button id="aim-start" class="button aim-start" type="button">Start round</button></div>
+      </section>
+      <aside class="panel" aria-labelledby="aim-results-heading">
+        <p class="eyebrow">Your session</p><h2 id="aim-results-heading">Speed meets precision.</h2>
+        <div class="score-block"><span>Targets hit</span><p><strong id="aim-hits">0</strong></p><small id="aim-summary">Your results update as you play</small></div>
+        <dl class="aim-stats">
+          <div><dt>Misses</dt><dd id="aim-misses">0</dd></div>
+          <div><dt>Accuracy</dt><dd id="aim-accuracy">—</dd></div>
+          <div><dt>Average time per hit</dt><dd id="aim-average">—</dd></div>
+        </dl>
+        <p class="practice-note">Guest practice. These results stay on this page and are not saved to an account.</p>
+      </aside>
+    </div>
+    <section class="how-it-works" aria-label="Aim Trainer rules">
+      <div><h2>Follow the circles.</h2><p>Only shots inside the play area count. Hits move the target; misses leave it in place.</p></div>
+      <div><h2>Stay accurate.</h2><p>Accuracy is hits divided by all shots. Average time per hit measures how long you take to hit each target, including misses.</p></div>
+      <div><h2>Choose your input.</h2><p>Use a mouse or touch. Keyboard practice also works: focus the target and press Enter or Space. Leaving the page cancels the round.</p></div>
+    </section>
+    <noscript><p class="panel">Enable JavaScript to play Aim Trainer.</p></noscript>
+  </main>
+  <footer class="page site-footer">Brain Challenge <span>Focus. Move. Try again.</span></footer>
+</body>
+</html>

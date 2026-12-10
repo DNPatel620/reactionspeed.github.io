@@ -1,5 +1,28 @@
 # Manual deployed testing
 
+## Aim Trainer local checks and pending manual cases
+
+December 10: syntax checks and `npm test` passed, including 20 Node tests plus
+C's reaction-game suite. Aim coverage includes hits/misses and accuracy, average
+time including misses, deadline rejection even with delayed callbacks, empty
+rounds, cancellation, restart reset, pointer/click deduplication, keyboard click
+activation, target placement bounds in a simulated 300px arena, timer cleanup,
+and page visibility cancellation. HTTP checks returned 200 for the new page,
+CSS, script and scoring module. These are local automated checks, not deployed
+manual results. The browser access host was unavailable, so rendered desktop
+and phone checks could not be performed in this session.
+
+| ID | Item | Steps | Expected | Actual |
+| --- | --- | --- | --- | --- |
+| A01 | Navigation | Open reaction page and follow Aim Trainer; return using Reaction speed link | Both games reachable on separate pages | Pending |
+| A02 | Full round | Start, hit multiple targets, wait 30 seconds | Target moves on hits; final score appears; no further shots accepted | Pending |
+| A03 | Misses | Hit once and click the blank arena once | 1 hit, 1 miss, 50% accuracy | Pending |
+| A04 | Restart | Restart during play and after completion | 30 seconds and all counters reset; only one timer runs | Pending |
+| A05 | Cancellation | Switch tabs during play and return; repeat with back/forward navigation | Cancelled round, hidden target, usable restart | Pending |
+| A06 | Phone | Play with taps at phone width; rotate device | Entire target in arena; controls usable; no sideways scrolling or doubled hits | Pending |
+| A07 | Keyboard | Tab to Start, activate it, use focused target with Enter/Space | Hits register once per activation and focus is visible | Pending |
+| A08 | Empty round | Start and make no shots until time expires | 0 hits/misses; accuracy and average display an em dash | Pending |
+
 Deployment URL: https://brain-challenge-dnpatel620.vercel.app/
 Test date: December 3, 2026 (America/New_York). Tester: repository owner, via
 manual browser checks reported in chat.
@@ -24,10 +47,35 @@ Member B's December 10 branch log reports a screenshot of production
 `/api/health` showing `{"status":"ok"}`; the HTTP status was not visible.
 This is teammate-reported evidence, not an independent check by A.
 
-The integrated game/preview route still needs Vercel preview verification. Use
+The integrated game/preview route has one successful deployed playthrough recorded
+below; invalid-input and responsive checks remain pending. Use
 [C's manual cases](docs/SEGMENT_C_TESTING.md) and exercise the valid fixture and
 400/413/415 cases above against the deployed URL. Record actual outcomes before
 calling the server-route/application gate complete.
+
+## December 10 deployed game evidence
+
+Tester: repository owner, screenshot supplied in chat. The address bar shows a
+deployment-specific Vercel URL; this screenshot alone does not establish that the
+stable production alias serves the same version. PR #2 is merged on main at
+`08459d3`.
+
+| ID | Item | Steps | Expected | Actual |
+| --- | --- | --- | --- | --- |
+| G01 | Completed game and preview response | Open deployed game and complete five valid trials | Local and server median agree across five trials | Passed in screenshot: times 1011, 224, 354, 291 and 262 ms; median 291 ms; visible server response confirms 291 ms across 5 trials |
+| G02 | False-start display | Inspect counter after playthrough | Recorded false starts are visible | Screenshot shows count 1; triggering/retry behavior was not directly observed |
+| G03 | Stable production address | Open https://brain-challenge-dnpatel620.vercel.app/ and check the game | Game works at the stable production URL | Passed by user report Dec 10: user checked this exact URL and confirmed it works there too; no new timing fixture or Network details supplied |
+| G04 | Phone playthrough | Play five trials on a phone and inspect the median | Completed game displays a median | User reported 264 ms median on phone Dec 10; matching server score, exact device/viewport, layout and false-start retry not yet confirmed |
+| G05 | Phone server validation on a new attempt | Complete another five-trial phone test and read the server response | Server displays a median and explains guest results are not saved | User reported Dec 10: “289 ms median across 5 trials. Practice results are not saved.” This is a separate attempt from G04; local median comparison, layout and false-start retry remain unconfirmed |
+| G06 | Phone false starts and retry | Respond before GO, observe count, and retry | False starts are counted and retry is possible | Passed by user report Dec 10: game counts false starts and allows retry |
+| G07 | Phone horizontal layout | Use game controls and check for sideways scrolling | Controls usable without horizontal scrolling | Passed by user report Dec 10: no sideways scrolling needed; exact phone/browser/viewport not supplied |
+
+Follow-up to G04/G05: G06/G07 confirm false-start retry and horizontal layout.
+The local/server score comparison for those specific attempts was not supplied.
+
+Network response details, deployed invalid inputs and 375px phone layout remain
+pending. Stable production address confirmed separately in G03. The screenshot is at browser zoom
+70%; it is not evidence of a phone viewport test.
 
 | ID | Item | Steps | Expected | Actual |
 | --- | --- | --- | --- | --- |

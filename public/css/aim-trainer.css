@@ -1,0 +1,18 @@
+/* Aim Trainer owns its styles; the reaction game's shared styles stay unchanged. */
+.aim-arena { position: relative; width: 100%; height: clamp(320px, 48vh, 520px); overflow: hidden; border: 1px solid #405975; border-radius: 1.25rem; background-color: #111d2e; background-image: radial-gradient(#2b3d56 1px, transparent 1px); background-size: 24px 24px; cursor: crosshair; touch-action: manipulation; user-select: none; }
+.aim-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 1.5rem; text-align: center; pointer-events: none; }
+.aim-crosshair { font-size: 3.5rem; line-height: 1; color: #9be8e0; font-weight: 300; }
+.aim-overlay h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); margin-bottom: .25rem; letter-spacing: -.04em; }
+.aim-overlay p { color: #bac7dc; max-width: 23rem; }
+.aim-target { position: absolute; width: 56px; height: 56px; padding: 0; border: 2px solid #e6fffb; border-radius: 50%; color: #082d29; background: #9be8e0; box-shadow: 0 0 24px #9be8e022; cursor: crosshair; touch-action: manipulation; }
+.aim-target::before, .aim-target span { content: ''; position: absolute; border: 1px solid #23655e; border-radius: 50%; inset: 10px; pointer-events: none; }
+.aim-target span { inset: 23px; border: 0; background: #123f3a; }
+.aim-target:hover { background: #c5fff6; }
+.aim-target:focus-visible { outline-offset: 2px; }
+.aim-start { background: #9be8e0; color: #092724; border: 1px solid #9be8e0; font-weight: 700; }
+.aim-start:hover { background: #c5fff6; }
+.aim-stats { margin: 1.5rem 0; }
+.aim-stats > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #29364b; }
+.aim-stats dt { color: #bac7dc; font-size: .9375rem; }
+.aim-stats dd { margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 540px) { .aim-arena { height: 360px; } .site-header .site-nav { order: 3; width: 100%; } }

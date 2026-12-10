@@ -12,9 +12,18 @@ and personal statistics (third advanced feature pending instructor approval).
 
 Read [PROJECT_PLAN.md](PROJECT_PLAN.md) for ownership, status, handoffs, and API
 contracts. Segment A's foundation was merged in PR #1 and deployed to Vercel.
-The integration branch now includes C's reaction game and B's preview validation
-route. This integrated version has not yet been merged to main or verified in
-production. The deployment check remains at `/deployment.html`.
+C's reaction game and B's preview validation route were merged in PR #2. The
+user verified a complete deployed game and a matching server score, then phone
+play, server response and false-start retry. Remaining checks are in TESTING.md.
+The deployment check remains at `/deployment.html`.
+
+The new Aim Trainer is at `/aim-trainer.html`, linked from the reaction page.
+Play a 30-second round: each hit moves the target, and shots outside it count as
+misses. Results show hits, misses, accuracy and mean time to hit each target.
+Leaving the page cancels the round; restart resets all scores. Mouse, touch and
+keyboard practice are supported. Aim Trainer is local guest practice without a
+server scoring/saving endpoint. It is on `member-a/deployment`, pending review and
+deployment. Run `npm start` and open `http://localhost:3000/aim-trainer.html`.
 
 Record team updates in [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md); deployed test
 results belong in [TESTING.md](TESTING.md).
